@@ -285,34 +285,82 @@ window.DATOS = {
   },
   "prerrequisitos/29": {
     "video": "lPF1tTcdJVc",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Se abre el abanico? La heterocedasticidad en los residuos",
+        "url": "../lecturas/29.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/30": {
     "video": "LxOhHCdYt4A",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Faltan 20 ensayos: ¿por qué? Los mecanismos de ausencia de datos",
+        "url": "../lecturas/30.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "prerrequisitos/31": {
     "video": "XTM9qq6Eu8Y",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Misma media, distinta precisión: la imputación múltiple",
+        "url": "../lecturas/31.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/32": {
     "video": "-ZPmhn8VS90",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Basta una respuesta para dar una beca? La validez de una interpretación",
+        "url": "../lecturas/32.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "prerrequisitos/33": {
     "video": "dLO6kd1UG7c",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Qué habría pasado sin el taller? El contrafactual",
+        "url": "../lecturas/33.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "prerrequisitos/34": {
     "video": "GS5pTRQGrI8",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Disfrutar escribir ayuda a escribir mejor, o al revés? La dirección causal",
+        "url": "../lecturas/34.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/35": {
     "video": "RAgQbbAGakM",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "300 estudiantes que valen por 44: la correlación intraclase",
+        "url": "../lecturas/35.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/36": {
     "video": "BpVDZr5C468",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Positiva en el grupo, negativa entre grupos: la asociación dentro y entre grupos",
+        "url": "../lecturas/36.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   }
 };
