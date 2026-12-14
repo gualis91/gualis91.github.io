@@ -1,7 +1,7 @@
 // Datos por sesión. Este archivo se edita a mano; build.py conserva lo capturado.
 //   video:    ID de YouTube (lo que va después de "watch?v=" o de "youtu.be/"). "" = aún sin publicar.
 //   lecturas: [{"titulo": "Autor (año). Título.", "url": "https://…", "nota": "pp. 10–20"}]  (url y nota son opcionales)
-// Sesiones: prerrequisitos/01 Operacionalización de un constructo; prerrequisitos/02 Escala ordinal; prerrequisitos/03 Unidad de registro; prerrequisitos/04 Ponderación de criterios; prerrequisitos/05 Dispersión de las puntuaciones; prerrequisitos/06 Covarianza; prerrequisitos/07 Correlación de Pearson; prerrequisitos/08 Matriz de correlaciones; prerrequisitos/09 Linealidad; prerrequisitos/10 Restricción de rango; prerrequisitos/11 Confiabilidad de las puntuaciones; prerrequisitos/12 Atenuación por error de medición
+// Sesiones: prerrequisitos/01 Operacionalización de un constructo; prerrequisitos/02 Escala ordinal; prerrequisitos/03 Unidad de registro; prerrequisitos/04 Ponderación de criterios; prerrequisitos/05 Dispersión de las puntuaciones; prerrequisitos/06 Covarianza; prerrequisitos/07 Correlación de Pearson; prerrequisitos/08 Matriz de correlaciones; prerrequisitos/09 Linealidad; prerrequisitos/10 Restricción de rango; prerrequisitos/11 Confiabilidad de las puntuaciones; prerrequisitos/12 Atenuación por error de medición; prerrequisitos/13 Varianza de método compartido; prerrequisitos/14 Variable latente
 window.DATOS = {
   "prerrequisitos/01": {
     "video": "EFRYMM-cUeI",
@@ -48,6 +48,14 @@ window.DATOS = {
     "lecturas": []
   },
   "prerrequisitos/12": {
+    "video": "",
+    "lecturas": []
+  },
+  "prerrequisitos/13": {
+    "video": "",
+    "lecturas": []
+  },
+  "prerrequisitos/14": {
     "video": "",
     "lecturas": []
   }
