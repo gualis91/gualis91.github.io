@@ -1,7 +1,7 @@
 // Datos por sesión. Este archivo se edita a mano; build.py conserva lo capturado.
 //   video:    ID de YouTube (lo que va después de "watch?v=" o de "youtu.be/"). "" = aún sin publicar.
 //   lecturas: [{"titulo": "Autor (año). Título.", "url": "https://…", "nota": "pp. 10–20"}]  (url y nota son opcionales)
-// Sesiones: prerrequisitos/01 Operacionalización de un constructo; prerrequisitos/02 Escala ordinal; prerrequisitos/03 Unidad de registro; prerrequisitos/04 Ponderación de criterios; prerrequisitos/05 Dispersión de las puntuaciones; prerrequisitos/06 Covarianza; prerrequisitos/07 Correlación de Pearson; prerrequisitos/08 Matriz de correlaciones; prerrequisitos/09 Linealidad; prerrequisitos/10 Restricción de rango; prerrequisitos/11 Confiabilidad de las puntuaciones; prerrequisitos/12 Atenuación por error de medición; prerrequisitos/13 Varianza de método compartido; prerrequisitos/14 Variable latente; prerrequisitos/15 Consistencia interna; prerrequisitos/16 Análisis factorial exploratorio; prerrequisitos/17 Retención de factores; prerrequisitos/18 Rotación factorial; prerrequisitos/19 Regresión lineal simple; prerrequisitos/20 Pendiente estandarizada; prerrequisitos/21 Coeficiente de determinación R²; prerrequisitos/22 Categoría de referencia; prerrequisitos/23 Ajuste en regresión múltiple; prerrequisitos/24 Multicolinealidad; prerrequisitos/25 Error estándar; prerrequisitos/26 Intervalo de confianza; prerrequisitos/27 Valor p; prerrequisitos/28 Potencia estadística
+// Sesiones: prerrequisitos/01 Operacionalización de un constructo; prerrequisitos/02 Escala ordinal; prerrequisitos/03 Unidad de registro; prerrequisitos/04 Ponderación de criterios; prerrequisitos/05 Dispersión de las puntuaciones; prerrequisitos/06 Covarianza; prerrequisitos/07 Correlación de Pearson; prerrequisitos/08 Matriz de correlaciones; prerrequisitos/09 Linealidad; prerrequisitos/10 Restricción de rango; prerrequisitos/11 Confiabilidad de las puntuaciones; prerrequisitos/12 Atenuación por error de medición; prerrequisitos/13 Varianza de método compartido; prerrequisitos/14 Variable latente; prerrequisitos/15 Consistencia interna; prerrequisitos/16 Análisis factorial exploratorio; prerrequisitos/17 Retención de factores; prerrequisitos/18 Rotación factorial; prerrequisitos/19 Regresión lineal simple; prerrequisitos/20 Pendiente estandarizada; prerrequisitos/21 Coeficiente de determinación R²; prerrequisitos/22 Categoría de referencia; prerrequisitos/23 Ajuste en regresión múltiple; prerrequisitos/24 Multicolinealidad; prerrequisitos/25 Error estándar; prerrequisitos/26 Intervalo de confianza; prerrequisitos/27 Valor p; prerrequisitos/28 Potencia estadística; prerrequisitos/29 Heterocedasticidad; prerrequisitos/30 Mecanismo de ausencia de datos; prerrequisitos/31 Imputación múltiple; prerrequisitos/32 Validez de una interpretación; prerrequisitos/33 Contrafactual; prerrequisitos/34 Dirección causal; prerrequisitos/35 Correlación intraclase; prerrequisitos/36 Asociación dentro y entre grupos
 window.DATOS = {
   "prerrequisitos/01": {
     "video": "EFRYMM-cUeI",
@@ -274,7 +274,7 @@ window.DATOS = {
     ]
   },
   "prerrequisitos/28": {
-    "video": "53chUmesUwM",
+    "video": "7QL_4VkKcPg",
     "lecturas": [
       {
         "titulo": "¿Cuántos estudiantes necesitas? La potencia estadística",
@@ -282,5 +282,37 @@ window.DATOS = {
         "nota": "lectura de 11 minutos"
       }
     ]
+  },
+  "prerrequisitos/29": {
+    "video": "lPF1tTcdJVc",
+    "lecturas": []
+  },
+  "prerrequisitos/30": {
+    "video": "LxOhHCdYt4A",
+    "lecturas": []
+  },
+  "prerrequisitos/31": {
+    "video": "XTM9qq6Eu8Y",
+    "lecturas": []
+  },
+  "prerrequisitos/32": {
+    "video": "-ZPmhn8VS90",
+    "lecturas": []
+  },
+  "prerrequisitos/33": {
+    "video": "dLO6kd1UG7c",
+    "lecturas": []
+  },
+  "prerrequisitos/34": {
+    "video": "GS5pTRQGrI8",
+    "lecturas": []
+  },
+  "prerrequisitos/35": {
+    "video": "RAgQbbAGakM",
+    "lecturas": []
+  },
+  "prerrequisitos/36": {
+    "video": "BpVDZr5C468",
+    "lecturas": []
   }
 };
