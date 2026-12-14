@@ -1,0 +1,61 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lectura 24 · Dos pruebas casi idénticas: la multicolinealidad</title>
+<meta name="description" content="Lectura de la sesión 24 de los prerrequisitos del seminario Temas de vanguardia en medición: multicolinealidad.">
+<style>
+:root{--bg:#f7f5f1;--ink:#1c1c21;--muted:#635e5a;--gray:#dfdcd7;--r:#c90033;--pink:#fff1f3}
+*{box-sizing:border-box}body{margin:0;border-top:6px solid #df0034;color:var(--ink);background:var(--bg);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 22px 70px}a{color:var(--r)}
+header,.over,footer{font:600 13px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--gray);padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.bars{display:flex;gap:3px;align-items:flex-end;height:16px}.bars i{width:4px;background:var(--r);border-radius:1px}.bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:16px}.bars i:nth-child(3){height:11px}
+.crumbs{padding:14px 0 0;font-size:14px;color:var(--muted)}.crumbs a{text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.06;margin:40px 0 14px;letter-spacing:-.02em}h1 em{color:var(--r);font-style:normal}
+.lead{font-size:20px;color:var(--muted);max-width:40em;margin:0 0 10px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}.toc a{padding:8px 14px;border:1px solid var(--gray);border-radius:99px;background:#fff;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink)}.toc a:hover{border-color:var(--r);color:var(--r)}
+h2{font-size:27px;margin:60px 0 6px;scroll-margin-top:20px}h2+p{color:var(--muted);margin:0 0 8px;max-width:44em}
+.tema{margin:26px 0 0}.tema h3{font-size:19px;margin:0 0 10px;display:flex;flex-direction:column;gap:3px}.tema.soon{margin-top:14px;padding:14px 18px;border:1px dashed var(--gray);border-radius:12px}.tema.soon h3{margin:0;color:var(--muted);font-size:16.5px}
+.card{display:flex;gap:18px;align-items:flex-start;padding:16px 20px;margin:8px 0;background:#fff;border:1px solid var(--gray);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--r);transform:translateY(-1px);outline:none}
+.num{font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--r);min-width:40px;padding-top:4px}
+.body{display:flex;flex-direction:column;gap:3px;flex:1}.body b{font-size:18px}.goal{color:var(--muted);font-size:15.5px}.over{font-size:11.5px}
+.dur{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);padding-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.unit{padding:16px 18px;border:1px dashed var(--gray);border-radius:12px;color:var(--muted);font-size:15px}.unit b{display:block;color:var(--ink);font-size:16.5px;margin:4px 0}
+.note{padding:16px 18px;background:var(--pink);border-radius:12px;font-size:15.5px;margin-top:16px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--gray);font-size:11.5px}
+@media(max-width:560px){body{font-size:16px}.card{gap:12px;padding:14px}.num{font-size:20px;min-width:30px}.dur{display:none}}
+.card.soon{background:transparent;border-style:dashed;color:var(--muted)}.card.soon .num{color:var(--muted)}.card.soon .dur{white-space:nowrap}
+
+article{max-width:44em}article h2{font-size:22px;margin:38px 0 8px;scroll-margin-top:20px}article h2 .n{color:var(--r);font:700 15px ui-monospace,Menlo,Consolas,monospace;margin-right:8px}
+article p{margin:0 0 12px}.lead{margin-bottom:6px}
+.ej{margin:14px 0 16px;padding:14px 18px;background:#fff;border:1px solid var(--gray);border-left:4px solid var(--r);border-radius:10px;font-size:15.5px}.ej b{display:block;font:600 11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--r);margin-bottom:4px}
+.sem{font-size:15.5px;color:var(--muted)}.sem strong{color:var(--ink)}
+.q{margin:30px 0 0;padding:16px 20px;background:var(--pink);border-radius:12px}.q ol{margin:6px 0 0;padding-left:20px}.q li{margin:6px 0}
+.refs{margin-top:34px;font-size:14px}.refs p{padding-left:2em;text-indent:-2em;margin:0 0 7px}.refs a{word-break:break-all}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0}.meta span{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.print{display:none}
+.steps{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:15px}.steps th,.steps td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--gray)}.steps th{font:600 11.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.steps td:first-child{font-weight:600;width:34%}
+@media(max-width:560px){.steps,.steps tbody,.steps tr,.steps td{display:block;width:auto}.steps thead{display:none}.steps tr{padding:8px 0;border-bottom:1px solid var(--gray)}.steps td{border:0;padding:2px 0}.steps td:first-child{width:auto}}
+@media print{@page{size:letter;margin:1.5cm 1.8cm}body{border:0;background:#fff;font-size:10.4pt;line-height:1.32}main{max-width:none;padding:0}header,.crumbs,.meta,footer,.noprint{display:none}.print{display:block;font:600 8pt ui-monospace,Menlo,monospace;color:#635e5a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4pt}
+h1{font-size:18pt;margin:0 0 3pt}.lead{font-size:11pt;margin-bottom:4pt}article h2{font-size:12pt;margin:8pt 0 2pt;break-after:avoid}article p{margin:0 0 5pt}.ej{padding:5pt 9pt;margin:4pt 0 5pt;font-size:9.8pt;break-inside:avoid}.sem{font-size:10pt}.q{padding:6pt 10pt;margin-top:8pt;break-inside:avoid}.q li{margin:2pt 0}.refs{margin-top:7pt;font-size:8.6pt}.refs p{margin:0 0 2.5pt}h2.r{font-size:11pt}.steps{font-size:9.6pt;margin:4pt 0 6pt}.steps th,.steps td{padding:3pt 5pt}.intro1{margin-top:6pt!important}}
+</style></head><body><main>
+<header><a class="brand" href="../../index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> Clases</a><span>EDU5511 &nbsp;/&nbsp; Lecturas</span></header>
+<nav class="crumbs" aria-label="Ruta"><a href="../../index.html">Clases</a> › <a href="../index.html">Medición</a> › <a href="../index.html#prerrequisitos">Prerrequisitos</a> › <a href="../prerrequisitos/24.html">Sesión 24</a> › Lectura</nav>
+<article>
+<p class="print">Temas de vanguardia en medición · Antes de modelar · Lectura de la sesión 24</p>
+<h1>Dos pruebas casi idénticas: <em>la multicolinealidad</em></h1>
+<p class="lead">Lectura de la sesión 24 · Acompaña el video «Dos pruebas casi idénticas: qué aporta cada una. Multicolinealidad»</p>
+<div class="meta"><span>Lectura de 10 minutos</span><span>Dr. Luis Medina-Gual</span></div>
+<p class="intro1" style="margin-top:22px">Si dos predictores miden casi lo mismo, el modelo puede predecir bien y, al mismo tiempo, ser incapaz de decir cuánto aporta cada uno. Esta lectura acompaña el video de la sesión 24, una sesión de profundización: qué es la multicolinealidad, qué afecta y qué no.</p><h2 id="franja"><span class="n">01</span>Poca diferencia que aprovechar</h2><p>Una prueba pide detectar debilidades en una encuesta y otra en una noticia; sus puntuaciones correlacionan 0.98. Para estimar el aporte propio de la segunda, el modelo necesita estudiantes iguales en la primera y distintos en la segunda, y casi no los hay. Hay <strong>multicolinealidad</strong> cuando un predictor se puede anticipar con mucha precisión a partir de los demás.</p><h2 id="juntas"><span class="n">02</span>Juntas predicen igual; por separado, no se sabe</h2><table class="steps"><thead><tr><th>Ajuste (muestras simuladas distintas)</th><th>Pendiente encuesta</th><th>Pendiente noticia</th><th>Aporte con 70 y 70</th><th>Aporte con 72 y 68</th></tr></thead><tbody><tr><td>Ajuste 1</td><td>0.40</td><td>0.10</td><td>35</td><td>35.6</td></tr><tr><td>Ajuste 2</td><td>0.15</td><td>0.35</td><td>35</td><td>34.6</td></tr></tbody></table><p>Las pendientes cambian mucho de una muestra a otra, pero lo que las dos pruebas aportan juntas al pronóstico casi no cambia. Kerlinger y Lee (2002, pp. 706–710) lo describen así: predictores muy correlacionados pueden sostener una R² alta y volver inestables los coeficientes, sus signos y la atribución de importancia. Hayes (2018, cap. 2) coincide: el ajuste global se conserva y las contribuciones individuales se desestabilizan.</p><p>¿Cuánto se pierde? Con solo dos predictores, el factor de inflación de la varianza es 1 / (1 − r²) = 1 / (1 − 0.98²) ≈ 25: la varianza de cada pendiente es unas 25 veces la que tendría si las pruebas no correlacionaran, y su error estándar, unas cinco veces mayor.</p><h2 id="decidir"><span class="n">03</span>Antes de eliminar una prueba</h2><p>La tolerancia, el factor de inflación y los índices de condición describen inestabilidad condicional al modelo, no un defecto de los datos que deba «corregirse» (Martínez Arias et al., 2014, pp. 307–309). La decisión depende de la pregunta: si importa la contribución propia de cada prueba, hay que revisar qué tan precisa es cada pendiente; si importa predecir, hay que comprobarlo en otros datos. Eliminar una de las dos o elegirla por un procedimiento automático paso a paso sustituye la teoría por un criterio muestral inestable (Muijs, 2004, pp. 168–169).</p><div class="ej"><b>Ejemplo · dos constructos que casi coinciden</b>En el modelo de Heck et al. (2014, cap. 7), dos constructos medidos con seis reactivos correlacionan 0.95 entre personas, y los autores los tratan como distintos sin discutir esa cercanía. Si se usaran juntos como predictores de un tercer resultado, sus coeficientes estarían en la situación de las dos pruebas del taller: mucha precisión conjunta y muy poca para separar lo que aporta cada uno. Una correlación así es también una pregunta de validez discriminante.</div><p class="sem"><strong>En el seminario:</strong> en los modelos estructurales la multicolinealidad aparece entre factores: si dos variables latentes correlacionan cerca de 1, sus efectos sobre un tercero se estiman con errores enormes y signos inestables. Revisar la matriz de correlaciones de los factores es parte del diagnóstico.</p>
+<div class="q"><strong>Aplícalo a tu tesis</strong><ol><li>¿Qué pares de predictores de tu estudio correlacionan alto? ¿Miden constructos distintos o versiones del mismo?</li><li>¿Tu pregunta es predecir el resultado o estimar la contribución propia de cada predictor?</li><li>Si dos de tus predictores casi coinciden, ¿los combinarías, elegirías uno por teoría o los modelarías como un factor?</li><li>¿Qué diagnóstico reportarás (factor de inflación, intervalos de las pendientes) y cómo lo interpretarás?</li></ol></div>
+<section class="refs"><h2 class="r">Referencias</h2>
+<p>Hayes, A. F. (2018). <em>Introduction to mediation, moderation, and conditional process analysis: A regression-based approach</em> (2.ª ed.). Guilford Press.</p>
+<p>Heck, R. H., Thomas, S. L., &amp; Tabata, L. N. (2014). <em>Multilevel and longitudinal modeling with IBM SPSS</em> (2.ª ed.). Routledge.</p>
+<p>Kerlinger, F. N., &amp; Lee, H. B. (2002). <em>Investigación del comportamiento: Métodos de investigación en ciencias sociales</em> (4.ª ed.; L. E. Pineda Ayala e I. Mora Magaña, Trads.). McGraw-Hill Interamericana.</p>
+<p>Martínez Arias, M. R., Hernández Lloreda, M. V., &amp; Hernández Lloreda, M. J. (2014). <em>Psicometría</em>. Alianza Editorial.</p>
+<p>Muijs, D. (2004). <em>Doing quantitative research in education with SPSS</em>. SAGE.</p>
+</section>
+</article>
+<p class="noprint" style="margin-top:28px"><a href="../prerrequisitos/24.html">← Volver a la sesión 24</a></p>
+<footer>Temas de vanguardia en medición &nbsp;·&nbsp; Lectura de la sesión 24</footer>
+</main></body></html>

@@ -145,58 +145,142 @@ window.DATOS = {
   },
   "prerrequisitos/15": {
     "video": "dG82R5cIO6s",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Basta un alfa alto para sumar? La consistencia interna",
+        "url": "../lecturas/15.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "prerrequisitos/16": {
     "video": "xbQFoNDq_Fw",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Resumir o explicar? Componentes principales y análisis factorial exploratorio",
+        "url": "../lecturas/16.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "prerrequisitos/17": {
     "video": "rwfTr2Q2xjE",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Cuántos factores hay de verdad? La retención de factores",
+        "url": "../lecturas/17.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "prerrequisitos/18": {
     "video": "Ck8iFQI50Iw",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Girar los ejes no explica más: la rotación factorial",
+        "url": "../lecturas/18.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/19": {
     "video": "puXZSOsXFIo",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Mejoró, pero quedó debajo de lo previsto: regresión lineal simple y residuo",
+        "url": "../lecturas/19.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/20": {
     "video": "-m8bhKhwf2I",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿0.60 o 6? La pendiente estandarizada",
+        "url": "../lecturas/20.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/21": {
     "video": "14DohuCocjQ",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Qué mide (y qué no) la R²: el coeficiente de determinación",
+        "url": "../lecturas/21.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/22": {
     "video": "6cnb26uGv9k",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Cambió el signo y nadie cambió de nota: la categoría de referencia",
+        "url": "../lecturas/22.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/23": {
     "video": "gfJDiDky3tI",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Misma nota inicial, ¿misma diferencia? El ajuste en regresión múltiple",
+        "url": "../lecturas/23.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "prerrequisitos/24": {
     "video": "EyS6KiBIMRE",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Dos pruebas casi idénticas: la multicolinealidad",
+        "url": "../lecturas/24.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/25": {
     "video": "O0JTwfVyOec",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "No es la desviación estándar: el error estándar",
+        "url": "../lecturas/25.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/26": {
     "video": "7S_cyP70KAE",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Qué significa el 95 %? El intervalo de confianza",
+        "url": "../lecturas/26.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "prerrequisitos/27": {
     "video": "0uw1qidRT7g",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Qué tan raro sería este resultado? El valor p",
+        "url": "../lecturas/27.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "prerrequisitos/28": {
     "video": "53chUmesUwM",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Cuántos estudiantes necesitas? La potencia estadística",
+        "url": "../lecturas/28.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   }
 };

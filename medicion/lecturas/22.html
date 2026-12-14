@@ -1,0 +1,60 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lectura 22 · Cambió el signo y nadie cambió de nota: la categoría de referencia</title>
+<meta name="description" content="Lectura de la sesión 22 de los prerrequisitos del seminario Temas de vanguardia en medición: categoría de referencia.">
+<style>
+:root{--bg:#f7f5f1;--ink:#1c1c21;--muted:#635e5a;--gray:#dfdcd7;--r:#c90033;--pink:#fff1f3}
+*{box-sizing:border-box}body{margin:0;border-top:6px solid #df0034;color:var(--ink);background:var(--bg);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 22px 70px}a{color:var(--r)}
+header,.over,footer{font:600 13px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--gray);padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.bars{display:flex;gap:3px;align-items:flex-end;height:16px}.bars i{width:4px;background:var(--r);border-radius:1px}.bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:16px}.bars i:nth-child(3){height:11px}
+.crumbs{padding:14px 0 0;font-size:14px;color:var(--muted)}.crumbs a{text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.06;margin:40px 0 14px;letter-spacing:-.02em}h1 em{color:var(--r);font-style:normal}
+.lead{font-size:20px;color:var(--muted);max-width:40em;margin:0 0 10px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}.toc a{padding:8px 14px;border:1px solid var(--gray);border-radius:99px;background:#fff;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink)}.toc a:hover{border-color:var(--r);color:var(--r)}
+h2{font-size:27px;margin:60px 0 6px;scroll-margin-top:20px}h2+p{color:var(--muted);margin:0 0 8px;max-width:44em}
+.tema{margin:26px 0 0}.tema h3{font-size:19px;margin:0 0 10px;display:flex;flex-direction:column;gap:3px}.tema.soon{margin-top:14px;padding:14px 18px;border:1px dashed var(--gray);border-radius:12px}.tema.soon h3{margin:0;color:var(--muted);font-size:16.5px}
+.card{display:flex;gap:18px;align-items:flex-start;padding:16px 20px;margin:8px 0;background:#fff;border:1px solid var(--gray);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--r);transform:translateY(-1px);outline:none}
+.num{font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--r);min-width:40px;padding-top:4px}
+.body{display:flex;flex-direction:column;gap:3px;flex:1}.body b{font-size:18px}.goal{color:var(--muted);font-size:15.5px}.over{font-size:11.5px}
+.dur{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);padding-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.unit{padding:16px 18px;border:1px dashed var(--gray);border-radius:12px;color:var(--muted);font-size:15px}.unit b{display:block;color:var(--ink);font-size:16.5px;margin:4px 0}
+.note{padding:16px 18px;background:var(--pink);border-radius:12px;font-size:15.5px;margin-top:16px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--gray);font-size:11.5px}
+@media(max-width:560px){body{font-size:16px}.card{gap:12px;padding:14px}.num{font-size:20px;min-width:30px}.dur{display:none}}
+.card.soon{background:transparent;border-style:dashed;color:var(--muted)}.card.soon .num{color:var(--muted)}.card.soon .dur{white-space:nowrap}
+
+article{max-width:44em}article h2{font-size:22px;margin:38px 0 8px;scroll-margin-top:20px}article h2 .n{color:var(--r);font:700 15px ui-monospace,Menlo,Consolas,monospace;margin-right:8px}
+article p{margin:0 0 12px}.lead{margin-bottom:6px}
+.ej{margin:14px 0 16px;padding:14px 18px;background:#fff;border:1px solid var(--gray);border-left:4px solid var(--r);border-radius:10px;font-size:15.5px}.ej b{display:block;font:600 11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--r);margin-bottom:4px}
+.sem{font-size:15.5px;color:var(--muted)}.sem strong{color:var(--ink)}
+.q{margin:30px 0 0;padding:16px 20px;background:var(--pink);border-radius:12px}.q ol{margin:6px 0 0;padding-left:20px}.q li{margin:6px 0}
+.refs{margin-top:34px;font-size:14px}.refs p{padding-left:2em;text-indent:-2em;margin:0 0 7px}.refs a{word-break:break-all}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0}.meta span{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.print{display:none}
+.steps{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:15px}.steps th,.steps td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--gray)}.steps th{font:600 11.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.steps td:first-child{font-weight:600;width:34%}
+@media(max-width:560px){.steps,.steps tbody,.steps tr,.steps td{display:block;width:auto}.steps thead{display:none}.steps tr{padding:8px 0;border-bottom:1px solid var(--gray)}.steps td{border:0;padding:2px 0}.steps td:first-child{width:auto}}
+@media print{@page{size:letter;margin:1.5cm 1.8cm}body{border:0;background:#fff;font-size:10.4pt;line-height:1.32}main{max-width:none;padding:0}header,.crumbs,.meta,footer,.noprint{display:none}.print{display:block;font:600 8pt ui-monospace,Menlo,monospace;color:#635e5a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4pt}
+h1{font-size:18pt;margin:0 0 3pt}.lead{font-size:11pt;margin-bottom:4pt}article h2{font-size:12pt;margin:8pt 0 2pt;break-after:avoid}article p{margin:0 0 5pt}.ej{padding:5pt 9pt;margin:4pt 0 5pt;font-size:9.8pt;break-inside:avoid}.sem{font-size:10pt}.q{padding:6pt 10pt;margin-top:8pt;break-inside:avoid}.q li{margin:2pt 0}.refs{margin-top:7pt;font-size:8.6pt}.refs p{margin:0 0 2.5pt}h2.r{font-size:11pt}.steps{font-size:9.6pt;margin:4pt 0 6pt}.steps th,.steps td{padding:3pt 5pt}.intro1{margin-top:6pt!important}}
+</style></head><body><main>
+<header><a class="brand" href="../../index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> Clases</a><span>EDU5511 &nbsp;/&nbsp; Lecturas</span></header>
+<nav class="crumbs" aria-label="Ruta"><a href="../../index.html">Clases</a> › <a href="../index.html">Medición</a> › <a href="../index.html#prerrequisitos">Prerrequisitos</a> › <a href="../prerrequisitos/22.html">Sesión 22</a> › Lectura</nav>
+<article>
+<p class="print">Temas de vanguardia en medición · Antes de modelar · Lectura de la sesión 22</p>
+<h1>Cambió el signo <em>y nadie cambió de nota</em></h1>
+<p class="lead">Lectura de la sesión 22 · Acompaña el video «Cambió el signo y nadie cambió de nota: la categoría de referencia»</p>
+<div class="meta"><span>Lectura de 10 minutos</span><span>Dr. Luis Medina-Gual</span></div>
+<p class="intro1" style="margin-top:22px">Muchas variables de una tesis no son números: asistió o no, escuela pública o privada, tipo de aula. Esta lectura acompaña el video de la sesión 22: cómo entran esas variables en una regresión y por qué el signo de su coeficiente depende de una decisión de codificación.</p><h2 id="codigos"><span class="n">01</span>Un código decide la comparación</h2><p>Quienes faltaron al taller promediaron 70 y quienes asistieron, 74. Con la variable codificada 0 = faltó y 1 = asistió, el modelo es ŷ = 70 + 4 × asistió: el intercepto es la media del grupo con código cero (la <strong>categoría de referencia</strong>) y la pendiente es la diferencia entre ambos grupos. Si se invierte el código, el modelo pasa a ser ŷ = 74 − 4 × faltó.</p><table class="steps"><thead><tr><th>Codificación</th><th>Intercepto</th><th>Pendiente</th><th>Lo que compara</th></tr></thead><tbody><tr><td>0 = faltó · 1 = asistió</td><td>70</td><td>+4</td><td>Asistentes frente a quienes faltaron</td></tr><tr><td>0 = asistió · 1 = faltó</td><td>74</td><td>−4</td><td>Quienes faltaron frente a asistentes</td></tr></tbody></table><p>El pronóstico de cada persona, sus residuos y la R² no cambian. Cambió la pregunta que responde cada coeficiente. Muijs (2004, pp. 171–175) y Hayes (2018, cap. 8) lo dicen de forma general: la categoría de referencia define la interpretación de los predictores nominales, y recodificar cambia el grupo al que se refiere el coeficiente sin alterar el ajuste. Heck et al. (2014, cap. 4) muestran lo mismo en un modelo multinivel: la codificación de una variable dicotómica cambia el intercepto y el coeficiente que se reporta.</p><h2 id="tres"><span class="n">02</span>Más de dos categorías</h2><p>Con tres o más categorías se crean tantos indicadores como categorías menos una, y cada coeficiente compara una categoría con la de referencia. Elegir la referencia es elegir las comparaciones que aparecerán en la tabla.</p><div class="ej"><b>Ejemplo · el experimento STAR</b>El estudio de tamaño de clase de Tennessee asignó al azar a estudiantes y docentes a tres condiciones: clases pequeñas (13 a 17 estudiantes), clases regulares (22 a 26) y clases regulares con un auxiliar docente. La primera cohorte reunió a más de 6 000 estudiantes en 329 aulas de 79 escuelas (Finn y Achilles, 1999). Con el aula regular como referencia, un indicador marca las aulas pequeñas y otro las regulares con auxiliar, y cada coeficiente responde a una comparación distinta. Finn y Achilles insisten en que reducir el grupo y añadir un auxiliar son tratamientos diferentes: juntarlos en una sola categoría habría mezclado dos preguntas.</div><h2 id="otras"><span class="n">03</span>Otras codificaciones</h2><p>Hayes (2018, cap. 8) muestra que en un diseño de dos por dos, con códigos 0/1, los coeficientes son efectos simples (condicionados a la categoría cero), mientras que con códigos −0.5/+0.5 reproducen los efectos principales del análisis de varianza; el ajuste y las predicciones se conservan. Ninguna codificación es la «correcta»: lo importante es declararla y elegir la que responde a la pregunta.</p><p class="sem"><strong>En el seminario:</strong> en un modelo estructural o multinivel, un predictor dicotómico entra igual que aquí. Si además se incluye una interacción, el coeficiente del predictor se convierte en su efecto dentro del grupo de referencia, y leerlo como efecto promedio es uno de los errores más comunes en las tesis.</p>
+<div class="q"><strong>Aplícalo a tu tesis</strong><ol><li>¿Qué variables categóricas tiene tu estudio? ¿Cuál será la categoría de referencia de cada una y por qué?</li><li>¿Qué comparación quieres que aparezca directamente en tu tabla de resultados?</li><li>¿Alguna categoría agrupa condiciones que en realidad son tratamientos distintos?</li><li>¿Incluirás interacciones? Escribe qué significará el coeficiente principal en ese caso.</li></ol></div>
+<section class="refs"><h2 class="r">Referencias</h2>
+<p>Finn, J. D., &amp; Achilles, C. M. (1999). Tennessee’s class size study: Findings, implications, misconceptions. <em>Educational Evaluation and Policy Analysis, 21</em>(2), 97–109. <a href="https://doi.org/10.3102/01623737021002097">https://doi.org/10.3102/01623737021002097</a></p>
+<p>Hayes, A. F. (2018). <em>Introduction to mediation, moderation, and conditional process analysis: A regression-based approach</em> (2.ª ed.). Guilford Press.</p>
+<p>Heck, R. H., Thomas, S. L., &amp; Tabata, L. N. (2014). <em>Multilevel and longitudinal modeling with IBM SPSS</em> (2.ª ed.). Routledge.</p>
+<p>Muijs, D. (2004). <em>Doing quantitative research in education with SPSS</em>. SAGE.</p>
+</section>
+</article>
+<p class="noprint" style="margin-top:28px"><a href="../prerrequisitos/22.html">← Volver a la sesión 22</a></p>
+<footer>Temas de vanguardia en medición &nbsp;·&nbsp; Lectura de la sesión 22</footer>
+</main></body></html>
