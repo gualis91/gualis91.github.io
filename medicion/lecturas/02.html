@@ -1,0 +1,99 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lectura 02 · Cuando los números solo ordenan: la escala ordinal</title>
+<meta name="description" content="Lectura de la sesión 02 de los prerrequisitos del seminario Temas de vanguardia en medición: qué se puede afirmar con una escala ordinal y cómo tratar ítems ordinales en un modelo.">
+<style>
+:root{--bg:#f7f5f1;--ink:#1c1c21;--muted:#635e5a;--gray:#dfdcd7;--r:#c90033;--pink:#fff1f3}
+*{box-sizing:border-box}body{margin:0;border-top:6px solid #df0034;color:var(--ink);background:var(--bg);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 22px 70px}a{color:var(--r)}
+header,.over,footer{font:600 13px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--gray);padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.bars{display:flex;gap:3px;align-items:flex-end;height:16px}.bars i{width:4px;background:var(--r);border-radius:1px}.bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:16px}.bars i:nth-child(3){height:11px}
+.crumbs{padding:14px 0 0;font-size:14px;color:var(--muted)}.crumbs a{text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.06;margin:40px 0 14px;letter-spacing:-.02em}h1 em{color:var(--r);font-style:normal}
+.lead{font-size:20px;color:var(--muted);max-width:40em;margin:0 0 10px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}.toc a{padding:8px 14px;border:1px solid var(--gray);border-radius:99px;background:#fff;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink)}.toc a:hover{border-color:var(--r);color:var(--r)}
+h2{font-size:27px;margin:60px 0 6px;scroll-margin-top:20px}h2+p{color:var(--muted);margin:0 0 8px;max-width:44em}
+.tema{margin:26px 0 0}.tema h3{font-size:19px;margin:0 0 10px;display:flex;flex-direction:column;gap:3px}.tema.soon{margin-top:14px;padding:14px 18px;border:1px dashed var(--gray);border-radius:12px}.tema.soon h3{margin:0;color:var(--muted);font-size:16.5px}
+.card{display:flex;gap:18px;align-items:flex-start;padding:16px 20px;margin:8px 0;background:#fff;border:1px solid var(--gray);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--r);transform:translateY(-1px);outline:none}
+.num{font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--r);min-width:40px;padding-top:4px}
+.body{display:flex;flex-direction:column;gap:3px;flex:1}.body b{font-size:18px}.goal{color:var(--muted);font-size:15.5px}.over{font-size:11.5px}
+.dur{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);padding-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.unit{padding:16px 18px;border:1px dashed var(--gray);border-radius:12px;color:var(--muted);font-size:15px}.unit b{display:block;color:var(--ink);font-size:16.5px;margin:4px 0}
+.note{padding:16px 18px;background:var(--pink);border-radius:12px;font-size:15.5px;margin-top:16px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--gray);font-size:11.5px}
+@media(max-width:560px){body{font-size:16px}.card{gap:12px;padding:14px}.num{font-size:20px;min-width:30px}.dur{display:none}}
+.card.soon{background:transparent;border-style:dashed;color:var(--muted)}.card.soon .num{color:var(--muted)}.card.soon .dur{white-space:nowrap}
+
+article{max-width:44em}article h2{font-size:22px;margin:38px 0 8px;scroll-margin-top:20px}article h2 .n{color:var(--r);font:700 15px ui-monospace,Menlo,Consolas,monospace;margin-right:8px}
+article p{margin:0 0 12px}.lead{margin-bottom:6px}
+.ej{margin:14px 0 16px;padding:14px 18px;background:#fff;border:1px solid var(--gray);border-left:4px solid var(--r);border-radius:10px;font-size:15.5px}.ej b{display:block;font:600 11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--r);margin-bottom:4px}
+.sem{font-size:15.5px;color:var(--muted)}.sem strong{color:var(--ink)}
+.q{margin:30px 0 0;padding:16px 20px;background:var(--pink);border-radius:12px}.q ol{margin:6px 0 0;padding-left:20px}.q li{margin:6px 0}
+.refs{margin-top:34px;font-size:14px}.refs p{padding-left:2em;text-indent:-2em;margin:0 0 7px}.refs a{word-break:break-all}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0}.meta span{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.print{display:none}
+.steps{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:15px}.steps th,.steps td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--gray)}.steps th{font:600 11.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.steps td:first-child{font-weight:600;width:42%}
+@media(max-width:560px){.steps,.steps tbody,.steps tr,.steps td{display:block;width:auto}.steps thead{display:none}.steps tr{padding:8px 0;border-bottom:1px solid var(--gray)}.steps td{border:0;padding:2px 0}.steps td:first-child{width:auto}}
+@media print{@page{size:letter;margin:1.5cm 1.8cm}body{border:0;background:#fff;font-size:10.4pt;line-height:1.32}main{max-width:none;padding:0}header,.crumbs,.meta,footer,.noprint{display:none}.print{display:block;font:600 8pt ui-monospace,Menlo,monospace;color:#635e5a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4pt}
+h1{font-size:18pt;margin:0 0 3pt}.lead{font-size:11pt;margin-bottom:4pt}article h2{font-size:12pt;margin:8pt 0 2pt;break-after:avoid}article p{margin:0 0 5pt}.ej{padding:5pt 9pt;margin:4pt 0 5pt;font-size:9.8pt;break-inside:avoid}.sem{font-size:10pt}.q{padding:6pt 10pt;margin-top:8pt;break-inside:avoid}.q li{margin:2pt 0}.refs{margin-top:7pt;font-size:8.6pt}.refs p{margin:0 0 2.5pt}h2.r{font-size:11pt}.steps{font-size:9.6pt;margin:4pt 0 6pt}.steps th,.steps td{padding:3pt 5pt}.intro1{margin-top:6pt!important}}
+</style></head><body><main>
+<header><a class="brand" href="../../index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> Clases</a><span>EDU5511 &nbsp;/&nbsp; Lecturas</span></header>
+<nav class="crumbs" aria-label="Ruta"><a href="../../index.html">Clases</a> › <a href="../index.html">Medición</a> › <a href="../index.html#prerrequisitos">Prerrequisitos</a> › Medición › <a href="../prerrequisitos/02.html">Sesión 02</a> › Lectura</nav>
+<article>
+<p class="print">Temas de vanguardia en medición · Antes de modelar · Lectura de la sesión 02</p>
+<h1>Cuando los números <em>solo ordenan</em>: la escala ordinal</h1>
+<p class="lead">Lectura de la sesión 02 · Acompaña el video «Entre «a veces» y «siempre» no hay la misma distancia»</p>
+<div class="meta"><span>Lectura de 12 minutos</span><span>Dr. Luis Medina-Gual</span></div>
+
+<p class="intro1" style="margin-top:22px">Casi todos los indicadores que usarán en el seminario son ítems con pocas categorías ordenadas: niveles de una rúbrica, opciones de acuerdo o de frecuencia. Tratarlos como números continuos o como categorías ordenadas cambia la matriz que analiza el modelo y el estimador que conviene usar. Esta lectura desarrolla la idea central del video: en una escala ordinal conocemos el orden de las respuestas, no la distancia entre ellas.</p>
+
+<h2 id="orden"><span class="n">01</span>Qué sabemos y qué no en una escala ordinal</h2>
+<p>Nominal, ordinal, de intervalo y de razón son relaciones distintas entre valores, y el formato numérico no decide a cuál pertenece una variable: lo deciden el constructo y el proceso de medición (González-Videgaray y Medina Gual, 2015, pp. 28–33). En el video, los códigos 0, 1 y 2 dicen que la respuesta de Ana muestra más evidencia que la de Jorge, y la de Jorge más que la de Lucía. No dicen cuánto más.</p>
+<p>Siegel y Castellan (1995) ofrecen una prueba para decidir qué operaciones son legítimas: preguntarse qué transformaciones de los códigos conservan el significado del atributo. En una escala ordinal, cualquier recodificación que respete el orden (0, 1, 2 o 0, 1, 5) dice lo mismo sobre las respuestas. Una conclusión es defendible si sobrevive a todas esas recodificaciones. El ejemplo del video lo muestra:</p>
+<table class="steps"><thead><tr><th>Grupo</th><th>Códigos 0, 1, 2</th><th>Códigos 0, 1, 5</th></tr></thead><tbody>
+<tr><td>A: cuatro respuestas de nivel 1</td><td>media 1.00 · mediana 1</td><td>media 1.00 · mediana 1</td></tr>
+<tr><td>B: tres respuestas de nivel 0 y una de nivel 2</td><td>media 0.50 · mediana 0</td><td>media 1.25 · mediana 0</td></tr>
+</tbody></table>
+<p>La comparación de medias se invierte sin que nadie cambie su respuesta. La de medianas no cambia, y tampoco la tabla de frecuencias (A: 0, 4 y 0 respuestas en los tres niveles; B: 3, 0 y 1). Con datos ordinales, mostrar cuántas respuestas hay en cada nivel suele decir más que un promedio, y deja ver lo que el promedio esconde: el grupo A se concentra en el centro y el B se reparte entre los extremos.</p>
+
+<h2 id="intervalos"><span class="n">02</span>¿Son iguales los intervalos de una escala tipo Likert?</h2>
+<p>Asignar los valores 1 a 5 a las opciones de acuerdo supone que dividen un continuo en tramos iguales. Es un supuesto que debe comprobarse, no un hecho (Gobo y Mauceri, 2014, cap. 5); numerar las categorías no garantiza intervalos iguales (Kyriazos y Stalikas, 2018).</p>
+<div class="ej"><b>Ejemplo · cómo se perciben las opciones</b>Gobo y Mauceri (2014, pp. 111–115) retoman un estudio de Amisano y Rinaldi (1988) en el que 1&nbsp;362 personas en Italia respondieron una escala de acuerdo de siete opciones presentada de dos maneras. Sin apoyo gráfico, «muy fuertemente en desacuerdo», «fuertemente en desacuerdo» y «moderadamente en desacuerdo» se percibían casi intercambiables. Cuando las opciones se colocaron sobre una regla de 25 puntos, las distancias estimadas se acercaron a las que suponían los investigadores. El formato de presentación cambió los intervalos que percibían quienes respondían. El estudio se conoce por la descripción de Gobo y Mauceri.</div>
+<p>Dos decisiones de diseño ayudan. Rotular verbalmente todas las categorías produce mediciones más confiables que rotular solo los extremos, porque con números intermedios quien responde tiende a suponer distancias iguales; y el número de categorías es un compromiso entre discriminar más y poder distinguir de modo confiable, que suele situarse entre cinco y nueve (Schaeffer y Presser, 2003).</p>
+<p>Las escalas de frecuencia tienen un problema adicional. Términos como «a veces» o «casi siempre» tienen poca autonomía: su sentido depende de las demás opciones, y por eso son menos confiables que las frecuencias absolutas. Gobo y Mauceri (2014) proponen anclar cada etiqueta en una cantidad, por ejemplo «a menudo (al menos una vez por semana)». El ítem del video, «¿Con qué frecuencia contrastas dos fuentes antes de escribir?», ganaría precisión si cada opción se acompañara de un referente así.</p>
+
+<h2 id="modelo"><span class="n">03</span>Qué hacer con ítems ordinales en un modelo</h2>
+<p>Hay dos caminos, y los dos son decisiones que deben declararse.</p>
+<p><strong>Tratarlos como ordinales.</strong> Las correlaciones policóricas suponen que detrás de cada ítem hay una respuesta latente continua que los umbrales cortan en categorías. Son la base del análisis factorial ordinal, pero con celdas escasas o matrices que no son positivas definidas la solución puede volverse inestable (Mair, 2018).</p>
+<div class="ej"><b>Ejemplo · un instrumento de cribado escolar</b>Pendergast et al. (2017) compararon el funcionamiento del SABRS, un instrumento de cribado escolar, en 735 estudiantes blancos y negros. Como sus ítems tienen pocas categorías, los trataron como ordinales: estimaron correlaciones policóricas, usaron el estimador WLSMV y compararon a los grupos en los umbrales, es decir, en el punto en que se pasa de una categoría a la siguiente. Hay igualdad de umbrales si dos personas de grupos distintos con el mismo nivel del rasgo tienen la misma probabilidad de pasar, por ejemplo, de «de acuerdo» a «muy de acuerdo».</div>
+<p><strong>Tratarlos como continuos después de revisarlos.</strong> En un ejemplo de su manual, Heck et al. (2014) tratan como continuos seis reactivos de cinco puntos tras revisar su distribución (medias de 3.56 a 4.21 y asimetrías de −1.10 a −0.42), advierten que esos datos pueden no cumplir los supuestos de las variables continuas, recomiendan comprobarlo en cada caso y señalan los modelos ordinales como alternativa.</p>
+<p>Ninguno de los dos es correcto por defecto. La elección depende del número de categorías, de cómo se reparten las respuestas y de la pregunta que se quiere responder.</p>
+
+<h2 id="medio"><span class="n">04</span>El punto medio y el «no sé»</h2>
+<p>Algunas personas usan la categoría central de una escala para decir «no sé» o «no aplica». Hernández Sampieri et al. (2014, p. 244) lo reconocen y sugieren ignorar esas respuestas al calcular el total; pero entonces los totales de distintas personas se calculan con distinto número de ítems. Es preferible separar en el formato la opción neutral del «no sé» y fijar la regla de puntuación antes de aplicar el instrumento. Es el mismo problema que la sesión 03 trata en general: un valor observado no es lo mismo que un dato ausente.</p>
+<p class="sem"><strong>En el seminario:</strong> al estimar un análisis factorial confirmatorio con ítems ordinales tendrás que declarar si los tratas como categorías ordenadas; esa decisión cambia la matriz de entrada y el estimador. Y cuando compares grupos, la igualdad que importa se evalúa en los umbrales (Pendergast et al., 2017).</p>
+
+<div class="q"><strong>Aplícalo a tu tesis</strong><ol>
+<li>¿Qué ítems de tu instrumento tienen categorías ordenadas, cuántas tienen y están todas rotuladas?</li>
+<li>Recodifica mentalmente esas categorías conservando el orden: ¿qué resultado de tu análisis cambiaría?</li>
+<li>Si usas escalas de frecuencia, ¿podrías anclar cada opción en una cantidad o un periodo?</li>
+<li>¿Tu formato distingue la opción neutral del «no sé»? ¿Cómo puntuarás a quien deje ítems sin responder?</li>
+</ol></div>
+
+<section class="refs"><h2 class="r">Referencias</h2>
+<p>Gobo, G., &amp; Mauceri, S. (2014). <em>Constructing survey data: An interactional approach</em> (M. Gilmartin, Trad.). SAGE. <a href="https://doi.org/10.4135/9781446288481">https://doi.org/10.4135/9781446288481</a></p>
+<p>González-Videgaray, M. C., &amp; Medina Gual, L. (2015). <em>Alicia en el país de las estadísticas con R y Excel</em>. Universidad Nacional Autónoma de México, Facultad de Estudios Superiores Acatlán.</p>
+<p>Heck, R. H., Thomas, S. L., &amp; Tabata, L. N. (2014). <em>Multilevel and longitudinal modeling with IBM SPSS</em> (2.ª ed.). Routledge.</p>
+<p>Hernández Sampieri, R., Fernández Collado, C., &amp; Baptista Lucio, M. del P. (2014). <em>Metodología de la investigación</em> (6.ª ed.). McGraw-Hill/Interamericana.</p>
+<p>Kyriazos, T. A., &amp; Stalikas, A. (2018). Applied psychometrics: The steps of scale development and standardization process. <em>Psychology, 9</em>(11), 2531–2560. <a href="https://doi.org/10.4236/psych.2018.911145">https://doi.org/10.4236/psych.2018.911145</a></p>
+<p>Mair, P. (2018). Factor analysis. En <em>Modern psychometrics with R</em> (pp. 17–61). Springer. <a href="https://doi.org/10.1007/978-3-319-93177-7_2">https://doi.org/10.1007/978-3-319-93177-7_2</a></p>
+<p>Pendergast, L. L., von der Embse, N., Kilgus, S. P., &amp; Eklund, K. R. (2017). Measurement equivalence: A non-technical primer on categorical multi-group confirmatory factor analysis in school psychology. <em>Journal of School Psychology, 60</em>, 65–82. <a href="https://doi.org/10.1016/j.jsp.2016.11.002">https://doi.org/10.1016/j.jsp.2016.11.002</a></p>
+<p>Schaeffer, N. C., &amp; Presser, S. (2003). The science of asking questions. <em>Annual Review of Sociology, 29</em>, 65–88. <a href="https://doi.org/10.1146/annurev.soc.29.110702.110112">https://doi.org/10.1146/annurev.soc.29.110702.110112</a></p>
+<p>Siegel, S., &amp; Castellan, N. J., Jr. (1995). <em>Estadística no paramétrica: Aplicada a las ciencias de la conducta</em> (4.ª ed.; L. E. Aragón Borja y L. E. Fierros Dávila, Trads.). Trillas.</p>
+</section>
+</article>
+<p class="noprint" style="margin-top:28px"><a href="../prerrequisitos/02.html">← Volver a la sesión 02</a></p>
+<footer>Temas de vanguardia en medición &nbsp;·&nbsp; Lectura de la sesión 02</footer>
+</main></body></html>

@@ -15,7 +15,13 @@ window.DATOS = {
   },
   "prerrequisitos/02": {
     "video": "XKarUURRFIw",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Cuando los números solo ordenan: la escala ordinal",
+        "url": "../lecturas/02.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "prerrequisitos/03": {
     "video": "wc5I3s8wzgA",
