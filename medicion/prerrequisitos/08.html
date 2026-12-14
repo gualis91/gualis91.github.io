@@ -179,7 +179,7 @@ $('download').onclick=()=>{
 el.play=function(){if(p&&p.playVideo)p.playVideo();return Promise.resolve()};
 el.pause=function(){if(p&&p.pauseVideo)p.pauseVideo()};
 var L=document.getElementById('lectura-lista'),ls=(D.lecturas||[]).filter(function(x){return x&&x.titulo});
-if(ls.length){var ul=document.createElement('ul');ls.forEach(function(x){var li=document.createElement('li');if(x.url){var a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent=x.titulo;li.appendChild(a)}else li.textContent=x.titulo;if(x.nota)li.appendChild(document.createTextNode(' — '+x.nota));ul.appendChild(li)});L.replaceWith(ul)}
+if(ls.length){var ul=document.createElement('ul');ls.forEach(function(x){var li=document.createElement('li');if(x.url){var a=document.createElement('a');a.href=x.url;if(/^https?:/.test(x.url)){a.target='_blank';a.rel='noopener'}a.textContent=x.titulo;li.appendChild(a)}else li.textContent=x.titulo;if(x.nota)li.appendChild(document.createTextNode(' — '+x.nota));ul.appendChild(li)});L.replaceWith(ul)}
 if(!id){el.innerHTML='<p>El video de esta sesión se publicará pronto.</p>';return}
 Object.defineProperty(el,'currentTime',{set:function(t){if(p&&p.seekTo)p.seekTo(t,true)},get:function(){return p&&p.getCurrentTime?p.getCurrentTime():0}});
 window.onYouTubeIframeAPIReady=function(){p=new YT.Player('ytp',{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{rel:0,playsinline:1,cc_load_policy:1,hl:'es'}})};

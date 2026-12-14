@@ -5,7 +5,13 @@
 window.DATOS = {
   "prerrequisitos/01": {
     "video": "EFRYMM-cUeI",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "De la definición al ítem: operacionalizar un constructo",
+        "url": "../lecturas/01.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "prerrequisitos/02": {
     "video": "XKarUURRFIw",
