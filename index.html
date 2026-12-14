@@ -1,75 +1,36 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grabadora de Audio</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/RecordRTC/5.6.2/RecordRTC.min.js"></script>
-    <style>
-        body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
-        button { margin: 10px; padding: 10px 20px; font-size: 16px; }
-        #recordingsList { margin-top: 20px; }
-        #status { color: #666; margin-top: 10px; }
-    </style>
-</head>
-<body>
-    <h1>Grabadora de Audio</h1>
-    <button id="recordButton">Grabar</button>
-    <button id="stopButton" disabled>Detener</button>
-    <div id="status"></div>
-    <div id="recordingsList"></div>
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clases y materiales · Luis Medina-Gual</title>
+<meta name="description" content="Materiales de apoyo de las clases de Luis Medina-Gual.">
+<style>
+:root{--bg:#f7f5f1;--ink:#1c1c21;--muted:#635e5a;--gray:#dfdcd7;--r:#c90033;--pink:#fff1f3}
+*{box-sizing:border-box}body{margin:0;border-top:6px solid #df0034;color:var(--ink);background:var(--bg);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 22px 70px}a{color:var(--r)}
+header,.over,footer{font:600 13px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--gray);padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.bars{display:flex;gap:3px;align-items:flex-end;height:16px}.bars i{width:4px;background:var(--r);border-radius:1px}.bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:16px}.bars i:nth-child(3){height:11px}
+.crumbs{padding:14px 0 0;font-size:14px;color:var(--muted)}.crumbs a{text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.06;margin:40px 0 14px;letter-spacing:-.02em}h1 em{color:var(--r);font-style:normal}
+.lead{font-size:20px;color:var(--muted);max-width:40em;margin:0 0 10px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}.toc a{padding:8px 14px;border:1px solid var(--gray);border-radius:99px;background:#fff;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink)}.toc a:hover{border-color:var(--r);color:var(--r)}
+h2{font-size:27px;margin:60px 0 6px;scroll-margin-top:20px}h2+p{color:var(--muted);margin:0 0 8px;max-width:44em}
+.tema{margin:26px 0 0}.tema h3{font-size:19px;margin:0 0 10px;display:flex;flex-direction:column;gap:3px}.tema.soon{margin-top:14px;padding:14px 18px;border:1px dashed var(--gray);border-radius:12px}.tema.soon h3{margin:0;color:var(--muted);font-size:16.5px}
+.card{display:flex;gap:18px;align-items:flex-start;padding:16px 20px;margin:8px 0;background:#fff;border:1px solid var(--gray);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--r);transform:translateY(-1px);outline:none}
+.num{font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--r);min-width:40px;padding-top:4px}
+.body{display:flex;flex-direction:column;gap:3px;flex:1}.body b{font-size:18px}.goal{color:var(--muted);font-size:15.5px}.over{font-size:11.5px}
+.dur{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);padding-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.unit{padding:16px 18px;border:1px dashed var(--gray);border-radius:12px;color:var(--muted);font-size:15px}.unit b{display:block;color:var(--ink);font-size:16.5px;margin:4px 0}
+.note{padding:16px 18px;background:var(--pink);border-radius:12px;font-size:15.5px;margin-top:16px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--gray);font-size:11.5px}
+@media(max-width:560px){body{font-size:16px}.card{gap:12px;padding:14px}.num{font-size:20px;min-width:30px}.dur{display:none}}
+</style></head><body><main>
+<header><a class="brand" href="index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> Luis Medina-Gual</a><span>Clases y materiales</span></header>
+<h1>Clases <em>y materiales</em></h1>
+<p class="lead">Videos, actividades y lecturas de apoyo para mis cursos.</p>
 
-    <script>
-        let recorder;
-        let audio;
-        const recordButton = document.getElementById('recordButton');
-        const stopButton = document.getElementById('stopButton');
-        const status = document.getElementById('status');
+<h2>Cursos</h2>
+<a class="card" href="medicion/index.html"><span class="num">01</span><span class="body"><span class="over">Doctorado en Evaluación Educativa · Enero–mayo 2027</span><b>Temas de vanguardia en medición</b><span class="goal">Prerrequisitos, modelos de ecuaciones estructurales e introducción a los modelos multinivel.</span></span></a>
 
-        recordButton.onclick = async function() {
-            try {
-                status.textContent = 'Solicitando permisos de micrófono...';
-                const stream = await navigator.mediaDevices.getUserMedia({audio: true});
-                status.textContent = 'Permiso concedido, iniciando grabación...';
-                
-                recorder = new RecordRTC(stream, {
-                    type: 'audio',
-                    mimeType: 'audio/webm'
-                });
-
-                recorder.startRecording();
-                
-                recordButton.disabled = true;
-                stopButton.disabled = false;
-                status.textContent = 'Grabando audio...';
-            } catch (error) {
-                console.error('Error al iniciar la grabación:', error);
-                status.textContent = 'Error: No se pudo acceder al micrófono. Por favor, verifica los permisos.';
-            }
-        };
-
-        stopButton.onclick = function() {
-            if (recorder) {
-                recorder.stopRecording(function() {
-                    let blob = recorder.getBlob();
-                    audio = new Audio(URL.createObjectURL(blob));
-
-                    let playButton = document.createElement('button');
-                    playButton.innerHTML = 'Reproducir grabación ' + (document.querySelectorAll('#recordingsList button').length + 1);
-                    playButton.onclick = function() {
-                        audio.play();
-                    };
-
-                    document.getElementById('recordingsList').appendChild(playButton);
-                    status.textContent = 'Grabación finalizada y lista para reproducir.';
-                });
-            } else {
-                status.textContent = 'Error: La grabación no se inició correctamente.';
-            }
-            
-            recordButton.disabled = false;
-            stopButton.disabled = true;
-        };
-    </script>
-</body>
-</html>
+<footer>Luis Medina-Gual &nbsp;·&nbsp; Clases y materiales</footer>
+</main></body></html>
