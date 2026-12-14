@@ -1,7 +1,7 @@
 // Datos por sesión. Este archivo se edita a mano; build.py conserva lo capturado.
 //   video:    ID de YouTube (lo que va después de "watch?v=" o de "youtu.be/"). "" = aún sin publicar.
 //   lecturas: [{"titulo": "Autor (año). Título.", "url": "https://…", "nota": "pp. 10–20"}]  (url y nota son opcionales)
-// Sesiones: prerrequisitos/01 Operacionalización de un constructo; prerrequisitos/02 Escala ordinal; prerrequisitos/03 Unidad de registro; prerrequisitos/04 Ponderación de criterios; prerrequisitos/05 Dispersión de las puntuaciones; prerrequisitos/06 Covarianza; prerrequisitos/07 Correlación de Pearson; prerrequisitos/08 Matriz de correlaciones; prerrequisitos/09 Linealidad; prerrequisitos/10 Restricción de rango; prerrequisitos/11 Confiabilidad de las puntuaciones; prerrequisitos/12 Atenuación por error de medición; prerrequisitos/13 Varianza de método compartido; prerrequisitos/14 Variable latente
+// Sesiones: prerrequisitos/01 Operacionalización de un constructo; prerrequisitos/02 Escala ordinal; prerrequisitos/03 Unidad de registro; prerrequisitos/04 Ponderación de criterios; prerrequisitos/05 Dispersión de las puntuaciones; prerrequisitos/06 Covarianza; prerrequisitos/07 Correlación de Pearson; prerrequisitos/08 Matriz de correlaciones; prerrequisitos/09 Linealidad; prerrequisitos/10 Restricción de rango; prerrequisitos/11 Confiabilidad de las puntuaciones; prerrequisitos/12 Atenuación por error de medición; prerrequisitos/13 Varianza de método compartido; prerrequisitos/14 Variable latente; prerrequisitos/15 Consistencia interna; prerrequisitos/16 Análisis factorial exploratorio; prerrequisitos/17 Retención de factores; prerrequisitos/18 Rotación factorial; prerrequisitos/19 Regresión lineal simple; prerrequisitos/20 Pendiente estandarizada; prerrequisitos/21 Coeficiente de determinación R²; prerrequisitos/22 Categoría de referencia; prerrequisitos/23 Ajuste en regresión múltiple; prerrequisitos/24 Multicolinealidad; prerrequisitos/25 Error estándar; prerrequisitos/26 Intervalo de confianza; prerrequisitos/27 Valor p; prerrequisitos/28 Potencia estadística
 window.DATOS = {
   "prerrequisitos/01": {
     "video": "EFRYMM-cUeI",
@@ -104,7 +104,7 @@ window.DATOS = {
     ]
   },
   "prerrequisitos/11": {
-    "video": "",
+    "video": "-644Otr-CXk",
     "lecturas": [
       {
         "titulo": "La nota de hoy y la del grupo: confiabilidad de las puntuaciones",
@@ -114,7 +114,7 @@ window.DATOS = {
     ]
   },
   "prerrequisitos/12": {
-    "video": "",
+    "video": "gRXqtNoEyRQ",
     "lecturas": [
       {
         "titulo": "Cuando el error rebaja la correlación: la atenuación",
@@ -124,7 +124,7 @@ window.DATOS = {
     ]
   },
   "prerrequisitos/13": {
-    "video": "",
+    "video": "YHaldsUjPVU",
     "lecturas": [
       {
         "titulo": "El mismo juez, dos notas: varianza de método compartido",
@@ -134,7 +134,7 @@ window.DATOS = {
     ]
   },
   "prerrequisitos/14": {
-    "video": "",
+    "video": "cZsxQ4xnQgE",
     "lecturas": [
       {
         "titulo": "Lo que no se ve y explica lo que se ve: la variable latente",
@@ -142,5 +142,61 @@ window.DATOS = {
         "nota": "lectura de 12 minutos"
       }
     ]
+  },
+  "prerrequisitos/15": {
+    "video": "dG82R5cIO6s",
+    "lecturas": []
+  },
+  "prerrequisitos/16": {
+    "video": "xbQFoNDq_Fw",
+    "lecturas": []
+  },
+  "prerrequisitos/17": {
+    "video": "rwfTr2Q2xjE",
+    "lecturas": []
+  },
+  "prerrequisitos/18": {
+    "video": "Ck8iFQI50Iw",
+    "lecturas": []
+  },
+  "prerrequisitos/19": {
+    "video": "puXZSOsXFIo",
+    "lecturas": []
+  },
+  "prerrequisitos/20": {
+    "video": "-m8bhKhwf2I",
+    "lecturas": []
+  },
+  "prerrequisitos/21": {
+    "video": "14DohuCocjQ",
+    "lecturas": []
+  },
+  "prerrequisitos/22": {
+    "video": "6cnb26uGv9k",
+    "lecturas": []
+  },
+  "prerrequisitos/23": {
+    "video": "gfJDiDky3tI",
+    "lecturas": []
+  },
+  "prerrequisitos/24": {
+    "video": "EyS6KiBIMRE",
+    "lecturas": []
+  },
+  "prerrequisitos/25": {
+    "video": "O0JTwfVyOec",
+    "lecturas": []
+  },
+  "prerrequisitos/26": {
+    "video": "7S_cyP70KAE",
+    "lecturas": []
+  },
+  "prerrequisitos/27": {
+    "video": "0uw1qidRT7g",
+    "lecturas": []
+  },
+  "prerrequisitos/28": {
+    "video": "53chUmesUwM",
+    "lecturas": []
   }
 };
