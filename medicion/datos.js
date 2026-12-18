@@ -362,5 +362,205 @@ window.DATOS = {
         "nota": "lectura de 11 minutos"
       }
     ]
+  },
+  "unidad1/37a": {
+    "video": "OxtkkslWH5I",
+    "lecturas": []
+  },
+  "unidad1/37b": {
+    "video": "yTbrqh1QEEY",
+    "lecturas": []
+  },
+  "unidad1/38a": {
+    "video": "bkyFgfv8dCY",
+    "lecturas": []
+  },
+  "unidad1/38b": {
+    "video": "JpDmp8HKc0k",
+    "lecturas": []
+  },
+  "unidad1/39": {
+    "video": "my5HDh-M-b0",
+    "lecturas": []
+  },
+  "unidad1/40a": {
+    "video": "BhW1OTNAuEk",
+    "lecturas": []
+  },
+  "unidad1/40b": {
+    "video": "GiSw1cJpr9Y",
+    "lecturas": []
+  },
+  "unidad1/40c": {
+    "video": "gJwqn8DvreQ",
+    "lecturas": []
+  },
+  "unidad2/41": {
+    "video": "3VOeEn8sJl8",
+    "lecturas": []
+  },
+  "unidad2/42a": {
+    "video": "Kx_imzJSzos",
+    "lecturas": []
+  },
+  "unidad2/42b": {
+    "video": "csjCwxtlhTY",
+    "lecturas": []
+  },
+  "unidad2/42c": {
+    "video": "gjILI9d7oO8",
+    "lecturas": []
+  },
+  "unidad2/43a": {
+    "video": "rIZZSfNGx_w",
+    "lecturas": []
+  },
+  "unidad2/43b": {
+    "video": "iejeHmTsazQ",
+    "lecturas": []
+  },
+  "unidad2/44a": {
+    "video": "mB5lv3vGkuQ",
+    "lecturas": []
+  },
+  "unidad2/44b": {
+    "video": "q8WZArV-FFs",
+    "lecturas": []
+  },
+  "unidad2/44c": {
+    "video": "YGcQCfiaB6Y",
+    "lecturas": []
+  },
+  "unidad2/45a": {
+    "video": "rK2fhD_nZWU",
+    "lecturas": []
+  },
+  "unidad2/45b": {
+    "video": "h3xbtXRskxQ",
+    "lecturas": []
+  },
+  "unidad2/45c": {
+    "video": "ehwLspoeLEI",
+    "lecturas": []
+  },
+  "unidad3/46a": {
+    "video": "wIyV05zB9Yw",
+    "lecturas": []
+  },
+  "unidad3/46b": {
+    "video": "2LBj7DXLb5s",
+    "lecturas": []
+  },
+  "unidad3/46c": {
+    "video": "H0IQlLK7g4U",
+    "lecturas": []
+  },
+  "unidad3/46d": {
+    "video": "4h_AqVlet_c",
+    "lecturas": []
+  },
+  "unidad3/47": {
+    "video": "rWV9rBs_ILQ",
+    "lecturas": []
+  },
+  "unidad3/48a": {
+    "video": "wofMB71NQv8",
+    "lecturas": []
+  },
+  "unidad3/48b": {
+    "video": "K8PVhGOkLus",
+    "lecturas": []
+  },
+  "unidad3/48c": {
+    "video": "U59J-zoetOU",
+    "lecturas": []
+  },
+  "unidad3/48d": {
+    "video": "XrN9qNbskpE",
+    "lecturas": []
+  },
+  "unidad3/49a": {
+    "video": "4bI3xE1m404",
+    "lecturas": []
+  },
+  "unidad3/49b": {
+    "video": "5vNfSP3Du7U",
+    "lecturas": []
+  },
+  "unidad3/50a": {
+    "video": "bKpfEPt2N8Q",
+    "lecturas": []
+  },
+  "unidad3/50b": {
+    "video": "ocBED5-jfHk",
+    "lecturas": []
+  },
+  "unidad3/51a": {
+    "video": "-d1ws9jotSA",
+    "lecturas": []
+  },
+  "unidad3/51b": {
+    "video": "OhpG5QDfaLM",
+    "lecturas": []
+  },
+  "unidad3/52a": {
+    "video": "jiRx1h6qnGs",
+    "lecturas": []
+  },
+  "unidad3/52b": {
+    "video": "oxLvwULqYMU",
+    "lecturas": []
+  },
+  "unidad3/52c": {
+    "video": "a_T9I9XM_oQ",
+    "lecturas": []
+  },
+  "unidad4/53a": {
+    "video": "lobqNaQO8cw",
+    "lecturas": []
+  },
+  "unidad4/53b": {
+    "video": "AHM7AynsARI",
+    "lecturas": []
+  },
+  "unidad4/54a": {
+    "video": "UFHJgBIz8xg",
+    "lecturas": []
+  },
+  "unidad4/54b": {
+    "video": "6aV2jhiBKao",
+    "lecturas": []
+  },
+  "unidad4/54c": {
+    "video": "ngYA6a8Cmb4",
+    "lecturas": []
+  },
+  "unidad4/55a": {
+    "video": "jSwgIbdZvl4",
+    "lecturas": []
+  },
+  "unidad4/55b": {
+    "video": "7-lN5BlzLco",
+    "lecturas": []
+  },
+  "unidad4/56a": {
+    "video": "kmyAbuytMKU",
+    "lecturas": []
+  },
+  "unidad4/56b": {
+    "video": "PxHeLtq0xao",
+    "lecturas": []
+  },
+  "unidad4/57a": {
+    "video": "8czqjUMbgcI",
+    "lecturas": []
+  },
+  "unidad4/57b": {
+    "video": "SVzOpC9TMew",
+    "lecturas": []
+  },
+  "unidad4/57c": {
+    "video": "pp-lr37jzV4",
+    "lecturas": []
   }
 };
