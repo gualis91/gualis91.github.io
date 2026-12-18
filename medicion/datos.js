@@ -445,170 +445,422 @@ window.DATOS = {
   },
   "unidad2/41": {
     "video": "3VOeEn8sJl8",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Una variable puede tener dos papeles? Endógena y exógena",
+        "url": "../lecturas/41.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad2/42a": {
     "video": "Kx_imzJSzos",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Dónde quedaron las diez centésimas? Efecto directo, indirecto y total",
+        "url": "../lecturas/42a.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad2/42b": {
     "video": "csjCwxtlhTY",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Cuánto fluctúa la vía indirecta? Incertidumbre del efecto indirecto",
+        "url": "../lecturas/42b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad2/42c": {
     "video": "gjILI9d7oO8",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Un total pequeño descarta dos caminos? Rutas que se cancelan",
+        "url": "../lecturas/42c.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad2/43a": {
     "video": "rIZZSfNGx_w",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Dos celdas rojas, ¿dos errores? La matriz que predice el modelo",
+        "url": "../lecturas/43a.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad2/43b": {
     "video": "iejeHmTsazQ",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Una pendiente y otra asociación · Predictores correlacionados",
+        "url": "../lecturas/43b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad2/44a": {
     "video": "mB5lv3vGkuQ",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Qué podría contradecir la cadena? Grados de libertad y saturación",
+        "url": "../lecturas/44a.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad2/44b": {
     "video": "q8WZArV-FFs",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Una matriz puede admitir dos soluciones? Identificación y solución única",
+        "url": "../lecturas/44b.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad2/44c": {
     "video": "YGcQCfiaB6Y",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Cuántas personas necesito? Cuántos casos necesita mi modelo",
+        "url": "../lecturas/44c.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad2/45a": {
     "video": "rK2fhD_nZWU",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Con qué evidencia dictaminarías? Ajuste global y diagnóstico local",
+        "url": "../lecturas/45a.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad2/45b": {
     "video": "h3xbtXRskxQ",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Liberarías la restricción sugerida? Reespecificar con una razón",
+        "url": "../lecturas/45b.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad2/45c": {
     "video": "ehwLspoeLEI",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿A quién representa el porcentaje? Qué hizo el programa con los faltantes",
+        "url": "../lecturas/45c.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/46a": {
     "video": "wIyV05zB9Yw",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Qué demuestra una cita? Del constructo a la matriz de cargas",
+        "url": "../lecturas/46a.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad3/46b": {
     "video": "2LBj7DXLb5s",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Cuánto explica una carga? Varianza explicada y residuo",
+        "url": "../lecturas/46b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/46c": {
     "video": "H0IQlLK7g4U",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Dos temas o dos redacciones? Efectos de método",
+        "url": "../lecturas/46c.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/46d": {
     "video": "4h_AqVlet_c",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Cuando nadie elige una opción · Ítems ordinales",
+        "url": "../lecturas/46d.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/47": {
     "video": "rWV9rBs_ILQ",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Qué significa fijar una carga en uno? La unidad del factor",
+        "url": "../lecturas/47.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/48a": {
     "video": "wofMB71NQv8",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Una misma regla en dos grupos? Invariancia métrica",
+        "url": "../lecturas/48a.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad3/48b": {
     "video": "K8PVhGOkLus",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Dónde empieza la diferencia? Medias latentes",
+        "url": "../lecturas/48b.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad3/48c": {
     "video": "U59J-zoetOU",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Quién elige la última categoría? Umbrales ordinales",
+        "url": "../lecturas/48c.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/48d": {
     "video": "XrN9qNbskpE",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Retirar la tarea distinta? Invariancia parcial",
+        "url": "../lecturas/48d.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad3/49a": {
     "video": "4bI3xE1m404",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿La edad mide habilidad? Modelos MIMIC",
+        "url": "../lecturas/49a.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad3/49b": {
     "video": "5vNfSP3Du7U",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Una brecha demuestra sesgo? Funcionamiento diferencial",
+        "url": "../lecturas/49b.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad3/50a": {
     "video": "bKpfEPt2N8Q",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Estabilidad y autorregresión",
+        "url": "../lecturas/50a.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/50b": {
     "video": "ocBED5-jfHk",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Del simplex al cuasi-simplex",
+        "url": "../lecturas/50b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/51a": {
     "video": "-d1ws9jotSA",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Panel con retardos cruzados",
+        "url": "../lecturas/51a.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/51b": {
     "video": "OhpG5QDfaLM",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Cambio dentro de cada estudiante",
+        "url": "../lecturas/51b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/52a": {
     "video": "jiRx1h6qnGs",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Modelo de medición y rutas estructurales",
+        "url": "../lecturas/52a.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad3/52b": {
     "video": "oxLvwULqYMU",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Cuando el programa devuelve una solución impropia",
+        "url": "../lecturas/52b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad3/52c": {
     "video": "a_T9I9XM_oQ",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Defender el modelo de tesis",
+        "url": "../lecturas/52c.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad4/53a": {
     "video": "lobqNaQO8cw",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "La estructura de la base multinivel",
+        "url": "../lecturas/53a.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "unidad4/53b": {
     "video": "AHM7AynsARI",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Del modelo nulo a la correlación intraclase",
+        "url": "../lecturas/53b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad4/54a": {
     "video": "UFHJgBIz8xg",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Interceptos y pendientes aleatorias",
+        "url": "../lecturas/54a.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad4/54b": {
     "video": "6aV2jhiBKao",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Interacción entre niveles",
+        "url": "../lecturas/54b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad4/54c": {
     "video": "ngYA6a8Cmb4",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Comparar modelos por nivel",
+        "url": "../lecturas/54c.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad4/55a": {
     "video": "jSwgIbdZvl4",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Centrar dentro del aula",
+        "url": "../lecturas/55a.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "unidad4/55b": {
     "video": "7-lN5BlzLco",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "El contraste contextual",
+        "url": "../lecturas/55b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad4/56a": {
     "video": "kmyAbuytMKU",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Qué cambia al reconocer el agrupamiento",
+        "url": "../lecturas/56a.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "unidad4/56b": {
     "video": "PxHeLtq0xao",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Más aulas o más alumnos",
+        "url": "../lecturas/56b.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "unidad4/57a": {
     "video": "8czqjUMbgcI",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Trayectorias individuales",
+        "url": "../lecturas/57a.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad4/57b": {
     "video": "SVzOpC9TMew",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Medir lo mismo a lo largo del tiempo",
+        "url": "../lecturas/57b.html",
+        "nota": "lectura de 10 minutos"
+      }
+    ]
   },
   "unidad4/57c": {
     "video": "pp-lr37jzV4",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Seguimiento incompleto",
+        "url": "../lecturas/57c.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   }
 };

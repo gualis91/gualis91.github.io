@@ -1,0 +1,58 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lectura 55b · El contraste contextual</title>
+<meta name="description" content="Lectura de la sesión 55b (Unidad 4) del seminario Temas de vanguardia en medición: cómo calcular la diferencia entre la pendiente individual y la de grupo sin atribuirla automáticamente al contexto.">
+<style>
+:root{--bg:#f7f5f1;--ink:#1c1c21;--muted:#635e5a;--gray:#dfdcd7;--r:#c90033;--pink:#fff1f3}
+*{box-sizing:border-box}body{margin:0;border-top:6px solid #df0034;color:var(--ink);background:var(--bg);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 22px 70px}a{color:var(--r)}
+header,.over,footer{font:600 13px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--gray);padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.bars{display:flex;gap:3px;align-items:flex-end;height:16px}.bars i{width:4px;background:var(--r);border-radius:1px}.bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:16px}.bars i:nth-child(3){height:11px}
+.crumbs{padding:14px 0 0;font-size:14px;color:var(--muted)}.crumbs a{text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.06;margin:40px 0 14px;letter-spacing:-.02em}h1 em{color:var(--r);font-style:normal}
+.lead{font-size:20px;color:var(--muted);max-width:40em;margin:0 0 10px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}.toc a{padding:8px 14px;border:1px solid var(--gray);border-radius:99px;background:#fff;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink)}.toc a:hover{border-color:var(--r);color:var(--r)}
+h2{font-size:27px;margin:60px 0 6px;scroll-margin-top:20px}h2+p{color:var(--muted);margin:0 0 8px;max-width:44em}
+.tema{margin:26px 0 0}.tema h3{font-size:19px;margin:0 0 10px;display:flex;flex-direction:column;gap:3px}.tema.soon{margin-top:14px;padding:14px 18px;border:1px dashed var(--gray);border-radius:12px}.tema.soon h3{margin:0;color:var(--muted);font-size:16.5px}
+.card{display:flex;gap:18px;align-items:flex-start;padding:16px 20px;margin:8px 0;background:#fff;border:1px solid var(--gray);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--r);transform:translateY(-1px);outline:none}
+.num{font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--r);min-width:40px;padding-top:4px}
+.body{display:flex;flex-direction:column;gap:3px;flex:1}.body b{font-size:18px}.goal{color:var(--muted);font-size:15.5px}.over{font-size:11.5px}
+.dur{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);padding-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.unit{padding:16px 18px;border:1px dashed var(--gray);border-radius:12px;color:var(--muted);font-size:15px}.unit b{display:block;color:var(--ink);font-size:16.5px;margin:4px 0}
+.note{padding:16px 18px;background:var(--pink);border-radius:12px;font-size:15.5px;margin-top:16px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--gray);font-size:11.5px}
+@media(max-width:560px){body{font-size:16px}.card{gap:12px;padding:14px}.num{font-size:20px;min-width:30px}.dur{display:none}}
+.card.soon{background:transparent;border-style:dashed;color:var(--muted)}.card.soon .num{color:var(--muted)}.card.soon .dur{white-space:nowrap}
+
+article{max-width:44em}article h2{font-size:22px;margin:38px 0 8px;scroll-margin-top:20px}article h2 .n{color:var(--r);font:700 15px ui-monospace,Menlo,Consolas,monospace;margin-right:8px}
+article p{margin:0 0 12px}.lead{margin-bottom:6px}
+.ej{margin:14px 0 16px;padding:14px 18px;background:#fff;border:1px solid var(--gray);border-left:4px solid var(--r);border-radius:10px;font-size:15.5px}.ej b{display:block;font:600 11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--r);margin-bottom:4px}
+.sem{font-size:15.5px;color:var(--muted)}.sem strong{color:var(--ink)}
+.q{margin:30px 0 0;padding:16px 20px;background:var(--pink);border-radius:12px}.q ol{margin:6px 0 0;padding-left:20px}.q li{margin:6px 0}
+.refs{margin-top:34px;font-size:14px}.refs p{padding-left:2em;text-indent:-2em;margin:0 0 7px}.refs a{word-break:break-all}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0}.meta span{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.print{display:none}
+.steps{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:15px}.steps th,.steps td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--gray)}.steps th{font:600 11.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.steps td:first-child{font-weight:600;width:34%}
+@media(max-width:560px){.steps,.steps tbody,.steps tr,.steps td{display:block;width:auto}.steps thead{display:none}.steps tr{padding:8px 0;border-bottom:1px solid var(--gray)}.steps td{border:0;padding:2px 0}.steps td:first-child{width:auto}}
+@media print{@page{size:letter;margin:1.5cm 1.8cm}body{border:0;background:#fff;font-size:10.4pt;line-height:1.32}main{max-width:none;padding:0}header,.crumbs,.meta,footer,.noprint{display:none}.print{display:block;font:600 8pt ui-monospace,Menlo,monospace;color:#635e5a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4pt}
+h1{font-size:18pt;margin:0 0 3pt}.lead{font-size:11pt;margin-bottom:4pt}article h2{font-size:12pt;margin:8pt 0 2pt;break-after:avoid}article p{margin:0 0 5pt}.ej{padding:5pt 9pt;margin:4pt 0 5pt;font-size:9.8pt;break-inside:avoid}.sem{font-size:10pt}.q{padding:6pt 10pt;margin-top:8pt;break-inside:avoid}.q li{margin:2pt 0}.refs{margin-top:7pt;font-size:8.6pt}.refs p{margin:0 0 2.5pt}h2.r{font-size:11pt}.steps{font-size:9.6pt;margin:4pt 0 6pt}.steps th,.steps td{padding:3pt 5pt}.intro1{margin-top:6pt!important}}
+</style></head><body><main>
+<header><a class="brand" href="../../index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> Clases</a><span>EDU5511 &nbsp;/&nbsp; Lecturas</span></header>
+<nav class="crumbs" aria-label="Ruta"><a href="../../index.html">Clases</a> › <a href="../index.html">Medición</a> › <a href="../index.html#lista-unidad4">Unidad 4</a> › <a href="../unidad4/55b.html">Sesión 55b</a> › Lectura</nav>
+<article>
+<p class="print">Temas de vanguardia en medición · Unidad 4 · Lectura de la sesión 55b</p>
+<h1>¿Qué cambia si los dos <em>practicaron lo mismo</em>?</h1>
+<p class="lead">Lectura de la sesión 55b · Acompaña el video «El contraste contextual»</p>
+<div class="meta"><span>Lectura de 11 minutos</span><span>Dr. Luis Medina-Gual</span></div>
+<p class="intro1" style="margin-top:22px">Dos estudiantes practicaron seis horas; uno está en un aula con media de cuatro horas y el otro en una con media de seis. ¿Cuánto difieren sus pronósticos? Esta lectura acompaña el video de la sesión 55b. Explica el contraste contextual, la diferencia entre la pendiente entre aulas y la pendiente individual, y por qué no basta para afirmar que el contexto produce un efecto.</p><h2 id="ecuacion"><span class="n">01</span>Escribir la ecuación</h2><p>El pronóstico del video es 30 + 2 × (horas − media del aula) + 5 × media del aula, con los desvíos aleatorios en cero. Para la persona del aula A: 30 + 2 × 2 + 5 × 4 = 54. Para la del aula B: 30 + 2 × 0 + 5 × 6 = 60. La media agrega diez puntos al pasar de A a B, pero la posición relativa resta cuatro: el contraste previsto es seis.</p><h2 id="contraste"><span class="n">02</span>Hacer visible el coeficiente contextual</h2><p>Sustituye la diferencia por horas menos media: el término individual aporta 2 × horas y resta 2 × media. Combinado con 5 × media, queda 30 + 2 × horas + 3 × media. El 3 es la diferencia entre pendientes, el contraste contextual. A igualdad de horas, dos unidades de media por tres reproducen los seis puntos.</p><table class="steps"><thead><tr><th>Centrado</th><th>Coeficiente de la media del grupo</th><th>Cómo obtener el efecto composicional</th></tr></thead><tbody><tr><td>En la media del grupo</td><td>Pendiente entre grupos (5)</td><td>Restar la pendiente individual: 5 − 2 = 3</td></tr><tr><td>En la media general</td><td>Directamente el efecto composicional (3)</td><td>Ya está en el coeficiente</td></tr></tbody></table><p>Heck et al. (2014, cap. 4, pp. 144–148) lo explican así: con centrado en la media general, el coeficiente del promedio escolar es directamente el efecto composicional; con centrado en la media del grupo hay que restarle el coeficiente individual. Antes de restar, verifica que no haya interacciones: si la pendiente individual cambia con las características del aula, el contraste depende del aula.</p><div class="ej"><b>Caso · la composición del alumnado</b>Heck et al. (2014, cap. 3, pp. 100 y 104–106) muestran que el promedio socioeconómico de la escuela sigue asociado con el resultado en matemáticas aun con la variable individual en el modelo (2.47 puntos por desviación estándar). Los autores lo llaman efecto composicional y lo leen como indicio de procesos organizativos todavía no medidos, como el currículo o las expectativas. Es una hipótesis sobre mecanismos, no una conclusión: la asociación también puede reflejar cómo se distribuyen los estudiantes entre escuelas.</div><h2 id="causa"><span class="n">03</span>¿Cambiar de aula produciría seis puntos?</h2><p>El contraste está condicionado al modelo. La selección de estudiantes en las aulas y el acceso a libros podrían explicar parte del patrón. Gertel et al. (2006) ofrecen una advertencia relacionada: al comentar sus resultados presentan como «efecto» de la escolaridad docente el producto de un coeficiente por la media de su variable, un número que no compara nada y que cambia si la variable se mide desde otro origen. Escribir la comparación explícita, qué cambia y qué se mantiene fijo, evita ese error. Cuando el contraste es negativo, revisa el orden de la resta y qué variable permanece constante.</p><p class="sem"><strong>En el seminario:</strong> calcula el contraste contextual de tu modelo y escribe una explicación rival de selección.</p>
+<div class="q"><strong>Aplícalo a tu tesis</strong><ol><li>¿Qué variable de tu estudio tiene una versión individual y una agregada al grupo?</li><li>¿Qué centrado usarás y cómo leerás el coeficiente de la media?</li><li>¿Cómo se asignan las personas a los grupos en tu contexto?</li><li>Redacta la interpretación del contraste sin lenguaje causal.</li></ol></div>
+<section class="refs"><h2 class="r">Referencias</h2>
+<p>Gertel, H., Giuliodori, R., Herrero, V., Fresoli, D., Vera, M. L., &amp; Morra, G. (2006, 8–10 de noviembre). <em>Análisis multinivel del rendimiento escolar al término de la educación básica en Argentina</em> [Ponencia]. Reunión Anual de la Asociación Argentina de Economía Política, Salta, Argentina.</p>
+<p>Heck, R. H., Thomas, S. L., &amp; Tabata, L. N. (2014). <em>Multilevel and longitudinal modeling with IBM SPSS</em> (2.ª ed.). Routledge.</p>
+</section>
+</article>
+<p class="noprint" style="margin-top:28px"><a href="../unidad4/55b.html">← Volver a la sesión 55b</a></p>
+<footer>Temas de vanguardia en medición &nbsp;·&nbsp; Lectura de la sesión 55b</footer>
+</main></body></html>

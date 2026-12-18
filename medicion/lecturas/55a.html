@@ -1,0 +1,58 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lectura 55a · Centrar dentro del aula</title>
+<meta name="description" content="Lectura de la sesión 55a (Unidad 4) del seminario Temas de vanguardia en medición: cómo centrar un predictor en la media de su aula, reconstruir el valor original e interpretar la comparación.">
+<style>
+:root{--bg:#f7f5f1;--ink:#1c1c21;--muted:#635e5a;--gray:#dfdcd7;--r:#c90033;--pink:#fff1f3}
+*{box-sizing:border-box}body{margin:0;border-top:6px solid #df0034;color:var(--ink);background:var(--bg);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:0 22px 70px}a{color:var(--r)}
+header,.over,footer{font:600 13px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--gray);padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.bars{display:flex;gap:3px;align-items:flex-end;height:16px}.bars i{width:4px;background:var(--r);border-radius:1px}.bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:16px}.bars i:nth-child(3){height:11px}
+.crumbs{padding:14px 0 0;font-size:14px;color:var(--muted)}.crumbs a{text-decoration:none;font-weight:600}.crumbs a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.06;margin:40px 0 14px;letter-spacing:-.02em}h1 em{color:var(--r);font-style:normal}
+.lead{font-size:20px;color:var(--muted);max-width:40em;margin:0 0 10px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}.toc a{padding:8px 14px;border:1px solid var(--gray);border-radius:99px;background:#fff;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink)}.toc a:hover{border-color:var(--r);color:var(--r)}
+h2{font-size:27px;margin:60px 0 6px;scroll-margin-top:20px}h2+p{color:var(--muted);margin:0 0 8px;max-width:44em}
+.tema{margin:26px 0 0}.tema h3{font-size:19px;margin:0 0 10px;display:flex;flex-direction:column;gap:3px}.tema.soon{margin-top:14px;padding:14px 18px;border:1px dashed var(--gray);border-radius:12px}.tema.soon h3{margin:0;color:var(--muted);font-size:16.5px}
+.card{display:flex;gap:18px;align-items:flex-start;padding:16px 20px;margin:8px 0;background:#fff;border:1px solid var(--gray);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--r);transform:translateY(-1px);outline:none}
+.num{font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--r);min-width:40px;padding-top:4px}
+.body{display:flex;flex-direction:column;gap:3px;flex:1}.body b{font-size:18px}.goal{color:var(--muted);font-size:15.5px}.over{font-size:11.5px}
+.dur{font:600 13px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--muted);padding-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.unit{padding:16px 18px;border:1px dashed var(--gray);border-radius:12px;color:var(--muted);font-size:15px}.unit b{display:block;color:var(--ink);font-size:16.5px;margin:4px 0}
+.note{padding:16px 18px;background:var(--pink);border-radius:12px;font-size:15.5px;margin-top:16px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--gray);font-size:11.5px}
+@media(max-width:560px){body{font-size:16px}.card{gap:12px;padding:14px}.num{font-size:20px;min-width:30px}.dur{display:none}}
+.card.soon{background:transparent;border-style:dashed;color:var(--muted)}.card.soon .num{color:var(--muted)}.card.soon .dur{white-space:nowrap}
+
+article{max-width:44em}article h2{font-size:22px;margin:38px 0 8px;scroll-margin-top:20px}article h2 .n{color:var(--r);font:700 15px ui-monospace,Menlo,Consolas,monospace;margin-right:8px}
+article p{margin:0 0 12px}.lead{margin-bottom:6px}
+.ej{margin:14px 0 16px;padding:14px 18px;background:#fff;border:1px solid var(--gray);border-left:4px solid var(--r);border-radius:10px;font-size:15.5px}.ej b{display:block;font:600 11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--r);margin-bottom:4px}
+.sem{font-size:15.5px;color:var(--muted)}.sem strong{color:var(--ink)}
+.q{margin:30px 0 0;padding:16px 20px;background:var(--pink);border-radius:12px}.q ol{margin:6px 0 0;padding-left:20px}.q li{margin:6px 0}
+.refs{margin-top:34px;font-size:14px}.refs p{padding-left:2em;text-indent:-2em;margin:0 0 7px}.refs a{word-break:break-all}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0}.meta span{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.print{display:none}
+.steps{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:15px}.steps th,.steps td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--gray)}.steps th{font:600 11.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.steps td:first-child{font-weight:600;width:34%}
+@media(max-width:560px){.steps,.steps tbody,.steps tr,.steps td{display:block;width:auto}.steps thead{display:none}.steps tr{padding:8px 0;border-bottom:1px solid var(--gray)}.steps td{border:0;padding:2px 0}.steps td:first-child{width:auto}}
+@media print{@page{size:letter;margin:1.5cm 1.8cm}body{border:0;background:#fff;font-size:10.4pt;line-height:1.32}main{max-width:none;padding:0}header,.crumbs,.meta,footer,.noprint{display:none}.print{display:block;font:600 8pt ui-monospace,Menlo,monospace;color:#635e5a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4pt}
+h1{font-size:18pt;margin:0 0 3pt}.lead{font-size:11pt;margin-bottom:4pt}article h2{font-size:12pt;margin:8pt 0 2pt;break-after:avoid}article p{margin:0 0 5pt}.ej{padding:5pt 9pt;margin:4pt 0 5pt;font-size:9.8pt;break-inside:avoid}.sem{font-size:10pt}.q{padding:6pt 10pt;margin-top:8pt;break-inside:avoid}.q li{margin:2pt 0}.refs{margin-top:7pt;font-size:8.6pt}.refs p{margin:0 0 2.5pt}h2.r{font-size:11pt}.steps{font-size:9.6pt;margin:4pt 0 6pt}.steps th,.steps td{padding:3pt 5pt}.intro1{margin-top:6pt!important}}
+</style></head><body><main>
+<header><a class="brand" href="../../index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> Clases</a><span>EDU5511 &nbsp;/&nbsp; Lecturas</span></header>
+<nav class="crumbs" aria-label="Ruta"><a href="../../index.html">Clases</a> › <a href="../index.html">Medición</a> › <a href="../index.html#lista-unidad4">Unidad 4</a> › <a href="../unidad4/55a.html">Sesión 55a</a> › Lectura</nav>
+<article>
+<p class="print">Temas de vanguardia en medición · Unidad 4 · Lectura de la sesión 55a</p>
+<h1>¿Cómo pueden ser cero <em>dos puntajes distintos</em>?</h1>
+<p class="lead">Lectura de la sesión 55a · Acompaña el video «Centrar dentro del aula»</p>
+<div class="meta"><span>Lectura de 10 minutos</span><span>Dr. Luis Medina-Gual</span></div>
+<p class="intro1" style="margin-top:22px">Una alumna obtiene seis en lectura y otra ocho. Después de preparar la base, ambas aparecen con cero. ¿Se perdió información? Esta lectura acompaña el video de la sesión 55a. Explica qué significa centrar un predictor en la media de cada aula, cómo deshacer la transformación y por qué cambia la comparación que hace el coeficiente.</p><h2 id="cero"><span class="n">01</span>El cero cambia de significado</h2><p>Si cada alumna obtuvo exactamente el promedio de su aula, ambas quedan en cero al centrar dentro del aula. El cero ya no significa «cero puntos», sino «coincidir con el propio grupo». No se pierde información si se conserva la media de cada aula: el valor original es la diferencia más la media.</p><h2 id="construir"><span class="n">02</span>Construir la columna centrada</h2><table class="steps"><thead><tr><th></th><th>Aula A</th><th>Aula B</th></tr></thead><tbody><tr><td>Horas de práctica</td><td>2, 4, 6</td><td>5, 6, 7</td></tr><tr><td>Media del aula</td><td>4</td><td>6</td></tr><tr><td>Diferencias</td><td>−2, 0, +2</td><td>−1, 0, +1</td></tr><tr><td>Alguien con 6 horas</td><td>+2</td><td>0</td></tr></tbody></table><p>Dos personas practicaron seis horas. En A queda dos horas por encima de su promedio; en B coincide con la media. Para deshacer el centrado, suma diferencia y media: 2 + 4 = 6 y 0 + 6 = 6. Una comprobación útil es que, dentro de cada aula, las diferencias sumen cero cuando las medias se calcularon con las mismas filas.</p><h2 id="dos"><span class="n">03</span>Dos predictores, dos comparaciones</h2><p>Heck et al. (2014, cap. 3, pp. 127–128) explican que centrar en la media de cada grupo exige dos pasos, agregar el predictor al grupo y restar esa media a cada caso, y que la variable resultante ya no conserva en qué escuela está el estudiante, sino solo su posición dentro de ella: en su ejemplo, la desviación estándar baja de 6.33 a 5.88 porque se elimina la variación de las medias escolares. Por eso la media del aula se incluye como un segundo predictor.</p><div class="ej"><b>Caso · el mismo coeficiente, dos preguntas</b>Heck et al. (2014, cap. 3, pp. 126–129) comparan cinco formas de centrar en un modelo de intercepto aleatorio. Dejar el predictor en su métrica, centrarlo en la media general o estandarizarlo produce modelos equivalentes. Centrarlo en la media del grupo produce otro modelo: el coeficiente individual compara estudiantes dentro de la misma escuela, mientras que con la media general combina esa relación con las diferencias entre escuelas. Los autores recomiendan decidir por la pregunta. Hedeker (2004, pp. 228–229) aplica la misma descomposición a datos longitudinales para distinguir efectos entre personas y dentro de ellas.</div><h2 id="intercepto"><span class="n">04</span>El cero del intercepto</h2><p>Con la diferencia en cero estás en el promedio de tu aula. Si la media del aula también entra sin centrar, el intercepto corresponde además a un aula con media cero, que quizá no exista. Puedes restar una referencia común a las medias, por ejemplo la media general. Heck et al. (2014, cap. 3, pp. 106–107) recuerdan que el intercepto es el valor esperado cuando todos los predictores valen cero y que no tiene uso sustantivo si ese cero es imposible. Declara ambas referencias en el informe.</p><p class="sem"><strong>En el seminario:</strong> reconstruye un puntaje original a partir de su diferencia y su media, y escribe qué compara la pendiente individual.</p>
+<div class="q"><strong>Aplícalo a tu tesis</strong><ol><li>¿Qué predictor individual de tu estudio centrarías en la media del grupo?</li><li>¿Tu pregunta compara personas dentro del mismo grupo o personas en general?</li><li>¿Qué referencia usarás para la media del grupo?</li><li>Escribe la nota metodológica que explique tu centrado.</li></ol></div>
+<section class="refs"><h2 class="r">Referencias</h2>
+<p>Heck, R. H., Thomas, S. L., &amp; Tabata, L. N. (2014). <em>Multilevel and longitudinal modeling with IBM SPSS</em> (2.ª ed.). Routledge.</p>
+<p>Hedeker, D. (2004). An introduction to growth modeling. En D. Kaplan (Ed.), <em>The SAGE handbook of quantitative methodology for the social sciences</em> (pp. 215–234). SAGE.</p>
+</section>
+</article>
+<p class="noprint" style="margin-top:28px"><a href="../unidad4/55a.html">← Volver a la sesión 55a</a></p>
+<footer>Temas de vanguardia en medición &nbsp;·&nbsp; Lectura de la sesión 55a</footer>
+</main></body></html>
