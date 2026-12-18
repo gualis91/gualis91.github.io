@@ -365,35 +365,83 @@ window.DATOS = {
   },
   "unidad1/37a": {
     "video": "OxtkkslWH5I",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "De una regresión a un sistema",
+        "url": "../lecturas/37a.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad1/37b": {
     "video": "yTbrqh1QEEY",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Qué esconde una suma? Cómo leer un diagrama",
+        "url": "../lecturas/37b.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad1/38a": {
     "video": "bkyFgfv8dCY",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Qué afirma una flecha causal?",
+        "url": "../lecturas/38a.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad1/38b": {
     "video": "JpDmp8HKc0k",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Controlar o no? Qué conviene controlar",
+        "url": "../lecturas/38b.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad1/39": {
     "video": "my5HDh-M-b0",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Puede el ajuste elegir la dirección? Modelos equivalentes",
+        "url": "../lecturas/39.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad1/40a": {
     "video": "BhW1OTNAuEk",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "¿Qué significa una fila? Preparar datos para la IA",
+        "url": "../lecturas/40a.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad1/40b": {
     "video": "GiSw1cJpr9Y",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "Del diagrama al encargo de código",
+        "url": "../lecturas/40b.html",
+        "nota": "lectura de 12 minutos"
+      }
+    ]
   },
   "unidad1/40c": {
     "video": "gJwqn8DvreQ",
-    "lecturas": []
+    "lecturas": [
+      {
+        "titulo": "El código corre. ¿Qué estimó? Auditar código que sí corre",
+        "url": "../lecturas/40c.html",
+        "nota": "lectura de 11 minutos"
+      }
+    ]
   },
   "unidad2/41": {
     "video": "3VOeEn8sJl8",
