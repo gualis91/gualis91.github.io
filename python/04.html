@@ -7,12 +7,18 @@
 .panel label{margin:4px 0}.panel input.code{font:18px monospace}.pair{display:grid;grid-template-columns:2.6fr 1fr;gap:12px}
 @media(max-width:670px){.pair{display:block}.panel{padding:12px}}.code{color:#214c94}.result{overflow-wrap:anywhere}
 </style><style>.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
+
+const STEPN=['Predice','Prueba en Colab','Decide'],STEPID=['one','two','three']
+function D(k){return !!(st.done&&st.done[k])}
+function toast(html,id){let t=document.getElementById('pyToast');if(!t){t=document.createElement('div');t.id='pyToast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,560px);background:#13273c;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 6px 24px #0004;font:600 15px/1.4 system-ui,sans-serif;z-index:99';document.body.append(t)}t.innerHTML=html;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,7000);if(id)document.getElementById(id).scrollIntoView({block:'start',behavior:'smooth'})}
+function needStep(k){toast('Primero completa la actividad '+k+' · '+STEPN[k-1]+'.',STEPID[k-1])}
+function missingSteps(){const m=[1,2,3].filter(k=>!D(k));if(!m.length)return false;toast('Para descargar tu Word te falta: '+m.map(k=>k+' · '+STEPN[k-1]).join(', ')+'.',STEPID[m[0]-1]);return true}
 function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=null,want=null
  o.addEventListener=(e,f)=>{(L[e]=L[e]||[]).push(f)}
  Object.defineProperty(o,'currentTime',{get(){return p&&p.getCurrentTime?p.getCurrentTime():0},set(s){if(p&&p.seekTo){p.seekTo(s,true);setTimeout(()=>fire('seeked'),300)}else want=s}})
  o.play=()=>{if(p&&p.playVideo)p.playVideo();return Promise.resolve()}
  Object.defineProperty(o,'src',{set(){}})
- const make=()=>{p=new YT.Player('video',{events:{onReady(){if(want!==null){p.seekTo(want,true);want=null}}}});setInterval(()=>{if(p&&p.getPlayerState&&p.getPlayerState()===1)fire('timeupdate')},250)}
+ const make=()=>{p=new YT.Player('video',{events:{onStateChange(e){if(e.data===1)fire('play')},onReady(){if(want!==null){p.seekTo(want,true);want=null}}}});setInterval(()=>{if(p&&p.getPlayerState&&p.getPlayerState()===1)fire('timeupdate')},250)}
  const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();make()}
  addEventListener('DOMContentLoaded',()=>{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)})
  return o}
@@ -20,7 +26,7 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 <header><div><div class=row><b><span class=brand>›_</span> Python IE</b><span class=tag>Módulo 1 · Mis primeros pasos en Python</span></div>
 
 <h1>Escribir y ejecutar una instrucción</h1><p>Mi primera línea de código</p></div></header>
-<main><nav class=sitenav aria-label="Navegación del curso"><a href="index.html">← Todas las prácticas</a><span><a href="03.html">‹ 03</a> &nbsp; <a href="05.html">05 ›</a></span></nav><div class=row><span class=tag>04 &nbsp; / &nbsp; Datos simulados</span><span class=muted>9 min en total · Video de 2:38</span></div>
+<main><nav class=sitenav aria-label="Navegación del curso"><a href="index.html">← Todas las prácticas</a><span class=steps><a href="#one">1 Predice</a> · <a href="#movie">Video</a> · <a href="#two">2 Colab</a> · <a href="#three">3 Decide</a> · <a href="#four">↓ Word</a></span><span><a href="03.html">‹ 03</a> &nbsp; <a href="05.html">05 ›</a></span></nav><div class=row><span class=tag>04 &nbsp; / &nbsp; Datos simulados</span><span class=muted>9 min en total · Video de 2:38</span></div>
 <progress value="0" max="3" id="prog" aria-label="Actividades completadas"></progress>
 <div class=row><p class=hint id=advance>0 de 3 actividades</p><span class=clock id=timer>00:00</span></div>
 <section id=one><div class=row><span class=tag><i>1</i> Predice</span><small>45 s</small></div>
@@ -28,7 +34,7 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 
  <h2>¿Qué saldrá en cada renglón?</h2><p>Estas instrucciones usan los mismos números. Busca una diferencia antes de ejecutar.</p>
  <div class=cell><code>print("180 / 60")<br>print(180 / 60)</code></div>
- <form id=first><label>Mi predicción para las dos salidas, en orden<input id=guess required maxlength=200></label><label>¿Qué detalle de las instrucciones te hizo pensar eso?<textarea id=why required maxlength=480></textarea></label><div class=actions><button id=lock>Guardar mi idea y ver el video</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form>
+ <form id=first><label>Mi predicción para las dos salidas, en orden<input id=guess required maxlength=200></label><label>¿Qué detalle de las instrucciones te hizo pensar eso?<textarea id=why required maxlength=480></textarea></label><div class=actions><button id=lock>Guardar mi predicción</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form>
 <div id=firstNote class=result role=status></div></section>
 <section id=movie><div class=row><span class=tag>Demostración</span><small>02:38</small></div>
 
@@ -39,7 +45,7 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 <p class=hint>La vista de Colab es una recreación ilustrada. Algunos botones pueden cambiar de lugar. Puedes pausar y repetir cada paso.</p>
 <p class=hint>Los subtítulos aparecen debajo del video. Para leerlos, sal de la pantalla completa.</p><details><summary>Leer la transcripción</summary><div id=transcript></div></details><a href="#two">Continuar a la práctica ↓</a></div></section>
 
-<section id=two hidden><div class=row><span class=tag><i>2</i> Prueba en Colab</span><small>3 min</small></div>
+<section id=two><div class=row><span class=tag><i>2</i> Prueba en Colab</span><small>3 min</small></div>
 <h2>Calcula la duración de un video de 210 segundos</h2>
  <div class=actions><button type=button class=alt id=book>Descargar 04.ipynb</button><a class="button alt" href="https://colab.research.google.com/github/gualis91/gualis91.github.io/blob/main/python/colab/04.ipynb" target=_blank rel=noopener>Atajo: abrir este cuaderno en Colab ↗</a><a class=button href="https://colab.research.google.com/" target=_blank rel=noopener>Abrir Colab ↗</a></div>
  <ol><li>Descarga el cuaderno incluido en esta página. En Colab, elige <b>Archivo → Subir cuaderno</b> y selecciona el archivo. Guarda una copia en tu Drive.</li>
@@ -47,10 +53,10 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
  <form id=practice><label>¿Qué apareció en la primera línea de salida del ejemplo de 180 segundos?<input class=code id=context required maxlength=80 autocapitalize=off spellcheck=false></label><div class="panel pair"><label>Mi nueva instrucción<input class=code id=code required autocapitalize=off autocomplete=off spellcheck=false autocorrect=off maxlength=110></label>
  <label>Salida en Python<input id=number required maxlength=18 placeholder="Usa punto decimal"></label></div>
  <label>¿Cuántos segundos recuperaste al multiplicar por 60?<input id=verify required inputmode=numeric maxlength=15></label>
- <button id=test>Revisar mi prueba</button></form><div class=result role=status id=feedback></div></section><section id=three hidden><div class=row><span class=tag><i>3</i> Transfiere</span><small>90 s</small></div>
+ <button id=test>Revisar mi prueba</button></form><div class=result role=status id=feedback></div></section><section id=three><div class=row><span class=tag><i>3</i> Transfiere</span><small>90 s</small></div>
 <h2>¿Cómo mostrarías la fórmula y después su resultado?</h2><p>Otra persona quiere verificar el cálculo para los mismos 210 segundos. Prueba las dos líneas en una celda. Escribe cada instrucción en su propio renglón.</p>
  <form id=transfer><label>Mi solución en Python<textarea id=pick class=code required spellcheck=false autocapitalize=off autocorrect=off maxlength=230 rows=3></textarea></label><label>¿Por qué usaste las comillas de esa manera?<textarea id=reason required maxlength=640></textarea></label><button id=decide>Revisar mi decisión</button></form><div class=result role=status id=decision></div></section>
-<section id=four class=step hidden><div class=row><span class=tag>Evidencia personal</span><small>45 s</small></div>
+<section id=four class=step><div class=row><span class=tag>Evidencia personal</span><small>45 s</small></div>
 <h2>Guarda tu práctica en Word</h2><p>Solo se descarga en tu dispositivo. No se envían tus respuestas a Colab ni a tu docente.</p>
 <form id=evidence><div class=fields><label>Nombre<input id=given maxlength=70 required autocomplete=off pattern=".*\S.*"></label><label>Apellido<input id=family maxlength=70 required autocomplete=off pattern=".*[A-Za-zÁÉÍÓÚÜáéíóúüÑñ].*"></label><label>Fecha<input type=date id=day required></label></div>
 <label>¿Usaste IA para resolver la actividad?<select id=ai required><option value="">Selecciona una opción</option><option>No utilicé IA</option><option>Sí</option></select></label>
@@ -130,16 +136,16 @@ for(let f of inputs){
  f.addEventListener('input',()=>{f.setCustomValidity('');if(!f.closest('#evidence')){st.fields[f.id]=f.value;persist()}})
 }
 function saveFields(){for(let f of inputs)if(!f.closest('#evidence'))st.fields[f.id]=f.value;persist()}
-function refreshUI(){
- for(let i=1;i<=3;i++)$(stages[i]).hidden=st.level<i
+function refreshUI(){if(!st.done){st.done={};for(let i=1;i<=st.level;i++)st.done[i]=1}
+ for(let i=1;i<=3;i++)$(stages[i]).hidden=false
  $('prog').value=st.level;$('advance').textContent=st.level+' de 3 actividades completadas'
  $('still').hidden=true;$('vidbox').hidden=false
- for(let [k,id] of ['first','practice','transfer'].entries())for(let f of $(id).elements)f.disabled=st.level>k
- if(st.level>0){media();feedback('firstNote','Guardaste tu primera idea. Mira la demostración y luego abre tu práctica en Colab.')}
- if(st.level>1)feedback('feedback','210 / 60 da 3.5 minutos. Si multiplicas 3.5 por 60, recuperas 210 segundos.')
- if(st.level>2)feedback('decision','La primera línea imprime el texto de la operación y la segunda muestra 3.5. El resultado está en minutos. Compáralo con tu prueba anterior.')
+ for(let [k,id] of ['first','practice','transfer'].entries())for(let f of $(id).elements)f.disabled=D(k+1)
+ if(D(1)){media();feedback('firstNote','Guardaste tu primera idea. Mira la demostración y luego abre tu práctica en Colab.')}
+ if(D(2))feedback('feedback','210 / 60 da 3.5 minutos. Si multiplicas 3.5 por 60, recuperas 210 segundos.')
+ if(D(3))feedback('decision','La primera línea imprime el texto de la operación y la segunda muestra 3.5. El resultado está en minutos. Compáralo con tu prueba anterior.')
 }
-function advance(n,next){st.level=n;saveFields();refreshUI();show(next)}
+function advance(n,next){st.done=st.done||{};st.done[n]=1;st.level=Object.keys(st.done).length;saveFields();refreshUI();show(next)}
 function enough(id,n){if(val(id).length>=n)return true;$(id).setCustomValidity('Añade un poco más de detalle.');$(id).reportValidity();return false}
 $('first').onsubmit=e=>{e.preventDefault();if(enough('guess',2)&&enough('why',8))advance(1,'movie')}
 
@@ -180,10 +186,10 @@ $('first').onsubmit=e=>{e.preventDefault();if(enough('guess',2)&&enough('why',8)
  $('ai').onchange=()=>{$('ainote').required=val('ai')==='Sí';$('aidetail').hidden=!$('ainote').required}
 $('evidence').onsubmit=e=>{
  e.preventDefault()
- if(st.level!==3||val('ai')==='Sí'&&!enough('ainote',8))return
+ if(missingSteps()||val('ai')==='Sí'&&!enough('ainote',8))return
  const end=Date.now(),name='Python_IE_Video_04_'+val('family').replace(/[^\p{L}0-9]+/gu,'_')+'_'+val('day')+'.docx'
  const head=x=>par(x,26,'00695F')
- let html=par('PYTHON IE     /     MÓDULO 1                                     04',21,'00695F')+par('Escribir y ejecutar una instrucción',37)+par(val('given')+' '+val('family')+'   ·   '+val('day'))+head('1   Mi predicción')+par(val('guess'))+par(val('why'))
+ let html=par('PYTHON IE     /     MÓDULO 1                                     04',21,'00695F')+par('Escribir y ejecutar una instrucción',37)+par(val('given')+' '+val('family')+'   ·   '+val('day'))+head('1   Mi predicción'+(st.repaso?' · registrada después de ver el video (repaso)':''))+par(val('guess'))+par(val('why'))
  const showTry=r=>par((is3?'Pregunta · ':'Primera salida del ejemplo · ')+r[0])+par('Instrucción · '+r[1])+par('Salida · '+r[2]+' minutos')+par('Comprobación · '+r[3]+' segundos')
  html+=head('2   Mi práctica en Colab')+par('Primer intento',22,'9F1242')+showTry(st.tries[0])
  if(st.tries.length>1)html+=par('Versión corregida',22,'00695F')+showTry(st.tries.at(-1))
@@ -201,4 +207,5 @@ $('reset').onclick=()=>{if(confirm('¿Borrar las respuestas de esta pestaña y v
 refreshUI()
 
 ;try{media()}catch(e){}
+vid.addEventListener('play',()=>{if(!(st.level>0||D(1))&&!st.repaso){st.repaso=true;persist()}})
 </script></body></html>

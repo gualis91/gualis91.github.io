@@ -5,26 +5,32 @@
 @media(max-width:670px){header>div,main,footer{padding:18px 14px}section{padding:19px 15px;margin:14px 0}body{font-size:16px}header p{font-size:16px}.grid{gap:8px}.card{padding:12px;flex-direction:column;align-items:start}.fields{display:block}.card strong{font-size:40px}small,.tag{font-size:11px}.cell{padding:14px;gap:11px}.cell button,.cell a{font-size:14px;padding:11px 13px}.cell code{width:100%}main{padding-top:12px}input,textarea,select{font-size:16px}.tag i{padding:4px 7px}.wide{display:none}#vidbox{margin-left:-7px;margin-right:-7px}}
 @media print{button,video,.button,progress,.clock{display:none}header{color:black;background:white}section{box-shadow:none;break-inside:avoid}}
 .grid .card:first-child{background:#ffe7d5}.grid .card:first-child strong,.grid .card:first-child .title{color:#aa3d0b}.grid .card:nth-child(2){background:#d9f3eb}.grid .card:nth-child(2) strong,.grid .card:nth-child(2) .title{color:#006859}#movie video{max-width:100%}button,a{touch-action:manipulation}body{background:repeating-linear-gradient(#faf8f1 0 31px,#e9ebe4 31px 32px)}.hint{color:#415768}header .hint{color:white}#transcript p{max-width:69ch}#transcript button{text-align:left} :focus-visible{outline:3px solid #ea8124;outline-offset:3px}</style><style>.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
+
+const STEPN=['Predice','Prueba en Colab','Decide'],STEPID=['one','two','three']
+function D(k){return !!(st.done&&st.done[k])}
+function toast(html,id){let t=document.getElementById('pyToast');if(!t){t=document.createElement('div');t.id='pyToast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,560px);background:#13273c;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 6px 24px #0004;font:600 15px/1.4 system-ui,sans-serif;z-index:99';document.body.append(t)}t.innerHTML=html;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,7000);if(id)document.getElementById(id).scrollIntoView({block:'start',behavior:'smooth'})}
+function needStep(k){toast('Primero completa la actividad '+k+' · '+STEPN[k-1]+'.',STEPID[k-1])}
+function missingSteps(){const m=[1,2,3].filter(k=>!D(k));if(!m.length)return false;toast('Para descargar tu Word te falta: '+m.map(k=>k+' · '+STEPN[k-1]).join(', ')+'.',STEPID[m[0]-1]);return true}
 function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=null,want=null
  o.addEventListener=(e,f)=>{(L[e]=L[e]||[]).push(f)}
  Object.defineProperty(o,'currentTime',{get(){return p&&p.getCurrentTime?p.getCurrentTime():0},set(s){if(p&&p.seekTo){p.seekTo(s,true);setTimeout(()=>fire('seeked'),300)}else want=s}})
  o.play=()=>{if(p&&p.playVideo)p.playVideo();return Promise.resolve()}
  Object.defineProperty(o,'src',{set(){}})
- const make=()=>{p=new YT.Player('video',{events:{onReady(){if(want!==null){p.seekTo(want,true);want=null}}}});setInterval(()=>{if(p&&p.getPlayerState&&p.getPlayerState()===1)fire('timeupdate')},250)}
+ const make=()=>{p=new YT.Player('video',{events:{onStateChange(e){if(e.data===1)fire('play')},onReady(){if(want!==null){p.seekTo(want,true);want=null}}}});setInterval(()=>{if(p&&p.getPlayerState&&p.getPlayerState()===1)fire('timeupdate')},250)}
  const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();make()}
  addEventListener('DOMContentLoaded',()=>{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)})
  return o}
 </script></head><body>
 <header><div><div class=row><b><span class=brand>›_</span> Python IE</b><span class=tag>Módulo 1 · Mis primeros pasos en Python</span></div>
 <h1>Repetir un cálculo con Python</h1><p>¿Para qué quiero Python si ya tengo Excel, SPSS o Jamovi?</p></div></header>
-<main><nav class=sitenav aria-label="Navegación del curso"><a href="index.html">← Todas las prácticas</a><span><span></span> &nbsp; <a href="02.html">02 ›</a></span></nav><div class=row><span class=tag>01 &nbsp; / &nbsp; Datos simulados</span><span class=muted>9 min 07 s estimados · Video de 3:07</span></div>
+<main><nav class=sitenav aria-label="Navegación del curso"><a href="index.html">← Todas las prácticas</a><span class=steps><a href="#one">1 Predice</a> · <a href="#movie">Video</a> · <a href="#two">2 Colab</a> · <a href="#three">3 Decide</a> · <a href="#four">↓ Word</a></span><span><span></span> &nbsp; <a href="02.html">02 ›</a></span></nav><div class=row><span class=tag>01 &nbsp; / &nbsp; Datos simulados</span><span class=muted>9 min 07 s estimados · Video de 3:07</span></div>
 <progress value="0" max="3" id="prog" aria-label="Actividades completadas"></progress>
 <div class=row><p class=hint id=advance>0 de 3 actividades</p><span class=clock id=timer>00:00</span></div>
 <section id=one><div class=row><span class=tag><i>1</i> Predice</span><small>45 s</small></div>
 <h2>¿Cuántas sillas reservarías?</h2><p>Mañana se reúnen dos grupos. Cada estudiante está en una sola lista y necesita una silla.</p>
 <div class=grid><div class=card><span class=title>Grupo 1</span><strong>18</strong></div><div class=card><span class=title>Grupo 2</span><strong>22</strong></div></div>
 <form id=first><div class=fields style="grid-template-columns:1fr 2fr"><label>Mi predicción<input type=number inputmode=numeric min=0 max=999 required id=guess placeholder="Sillas"></label><label>¿Por qué? ¿Qué harías si cambia una lista?<textarea id=why rows=2 maxlength=420 required placeholder="Lo comprobaría así…"></textarea></label></div>
-<div class=actions><button id=lock>Guardar mi idea y ver el video</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form>
+<div class=actions><button id=lock>Guardar mi predicción</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form>
 <div id=firstNote class=result role=status></div></section>
 <section id=movie><div class=row><span class=tag>Demostración</span><small>03:07</small></div>
 <h2>De la lista al cuaderno</h2>
@@ -33,7 +39,7 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 <div class=keys><button class=alt id=sub aria-controls=caption aria-pressed=false>Ver subtítulos debajo</button><button class=alt data-seek=43.37>Ver la celda</button><button class=alt data-seek=92.75>Repetir el cambio</button><button class=alt data-seek=124.8>Ir a Colab en el video</button></div>
 <p class=hint>La demostración ilustra una ejecución local de Python. Practicarás en Google Colab con tu propia cuenta. Puedes pausar o repetir el video.</p>
 <p class=hint>Los subtítulos aparecen debajo del video. Para leerlos, sal de la pantalla completa.</p><details><summary>Leer la transcripción</summary><div id=transcript></div></details><a href="#two">Continuar a la práctica ↓</a></div></section>
-<section class=step id=two hidden><div class=row><span class=tag><i>2</i> Ejecuta y modifica</span><small>3 min</small></div>
+<section class=step id=two><div class=row><span class=tag><i>2</i> Ejecuta y modifica</span><small>3 min</small></div>
 <h2>Ahora prueba en Google Colab</h2><p><b>Primer minuto.</b> Copia la línea y abre Colab. Si Google te lo solicita, inicia sesión. Si llegas a la página de inicio, elige <b>Nuevo cuaderno</b> o <b>New notebook</b>.</p>
 <div class=cell><code id=line>print(18 + 22)</code><button type=button id=copy>Copiar código</button><a class=button href="https://colab.research.google.com/notebook#create=true" target="_blank" rel="noopener noreferrer" id=launch>Abrir Colab</a></div>
 <div role=status class=hint id=copymsg></div>
@@ -47,12 +53,12 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 <div class=fields><label>Primera salida<input id=initial type=number inputmode=numeric required min=0 max=999></label><label>Al editar, antes del clic<input id=stale type=number required inputmode=numeric min=0 max=999></label><label>Al volver a ejecutar<input id=final type=number inputmode=numeric required min=0 max=999></label></div>
 <button id=test>Comprobar mis resultados</button></form><div class=result id=secondNote role=status></div>
 </section>
-<section class=step id=three hidden><div class=row><span class=tag><i>3</i> Decide</span><small>90 s</small></div>
+<section class=step id=three><div class=row><span class=tag><i>3</i> Decide</span><small>90 s</small></div>
 <h2>Dos talleres, un solo salón</h2><p>En el taller A hay 12 personas y en el B hay 15. Tres personas están inscritas en ambos talleres. Se reunirán al mismo tiempo y cada persona usará una sola silla.</p>
 <form id=third><fieldset style="border:0;margin:0;padding:0"><legend><b>¿Cuántas sillas necesitas?</b></legend><div class=keys><button class=choice type=button aria-pressed=false>21</button><button class=choice type=button aria-pressed=false>24</button><button class=choice type=button aria-pressed=false>27</button><button class=choice type=button aria-pressed=false>30</button></div></fieldset>
 <label>Explica cómo contaste. ¿Qué necesitarías saber antes de sumar otras listas?<textarea required id=reason maxlength=580 placeholder="Conté… Antes de sumar comprobaría…"></textarea></label>
 <button id=decide>Revisar mi decisión</button></form><div id=thirdNote role=status class=result></div></section>
-<section id=four class=step hidden><div class=row><span class=tag>Evidencia personal</span><small>45 s</small></div>
+<section id=four class=step><div class=row><span class=tag>Evidencia personal</span><small>45 s</small></div>
 <h2>Guarda tu práctica en Word</h2><p>Solo se descarga en tu dispositivo. No se envían tus respuestas a Colab ni a tu docente.</p>
 <form id=evidence><div class=fields><label>Nombre<input id=given maxlength=70 required autocomplete=off pattern=".*\S.*"></label><label>Apellido<input id=family maxlength=70 required autocomplete=off pattern=".*[A-Za-zÁÉÍÓÚÜáéíóúüÑñ].*"></label><label>Fecha<input type=date id=day required></label></div>
 <label>¿Usaste IA para resolver la actividad?<select id=ai required><option value="">Selecciona una opción</option><option>No utilicé IA</option><option>Sí</option></select></label>
@@ -123,7 +129,7 @@ function media(){
 }
 function render(){
  const n=st.level;$('prog').value=n;$('advance').textContent=n+' de 3 actividades'
- for(let i=1;i<=3;i++)$(stages[i]).hidden=n<i
+ for(let i=1;i<=3;i++)$(stages[i]).hidden=false
  $('still').hidden=true;$('vidbox').hidden=false
  if(n){
   media()
@@ -161,7 +167,7 @@ $('run').onclick=()=>{
  st.local=true;persist();feedback('simout','Salida   '+(Number(x[1])+Number(x[2])))
 }
 $('second').onsubmit=e=>{
- e.preventDefault();if(st.level!==1)return
+ e.preventDefault();if(st.level!==1){if(st.level<1)needStep(1);return}
  let a=Object.fromEntries(['changed','initial','stale','final','method'].map(k=>[k,val(k)]))
  st.attempts.push(a);persist();let tip=''
  if(!/^print\s*\(\s*(18\s*\+\s*20|20\s*\+\s*18)\s*\)$/.test(a.changed))tip='Revisa la línea completa. Conserva print, la suma y los paréntesis. Solo cambia el tamaño del segundo grupo.'
@@ -173,7 +179,7 @@ $('second').onsubmit=e=>{
 }
 document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{st.pick=b.textContent;document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));feedback('thirdNote','')})
 $('third').onsubmit=e=>{
- e.preventDefault();if(st.level!==2)return
+ e.preventDefault();if(st.level!==2){if(st.level<2)needStep(st.level+1);return}
  if(!st.pick||!val('reason'))return feedback('thirdNote','Elige una cantidad y explica tu razonamiento.',true)
  st.answers.push({num:st.pick,why:val('reason')});persist()
  if(st.pick!=='24')return feedback('thirdNote',{'21':'¿Cuántas veces quitaste a cada persona repetida? Cada una debe quedarse con una silla.','27':'Tu total cuenta inscripciones. Señala a una de las personas que está en ambas listas. ¿Cuántas veces la contaste?','30':'Las tres personas que van a ambos talleres ya aparecen en las listas. Revisa si necesitas añadirlas.'}[st.pick]+' Ajusta tu respuesta y vuelve a comprobar.',true)
@@ -182,7 +188,7 @@ $('third').onsubmit=e=>{
 let now=new Date();$('day').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
 $('ai').onchange=()=>{let yes=val('ai')==='Sí';$('aidetail').hidden=!yes;$('ainote').required=yes}
 $('evidence').onsubmit=e=>{
- e.preventDefault();if(st.level!==3)return
+ e.preventDefault();if(st.level!==3){if(st.level<3)needStep(st.level+1);return}
  const last=val('family').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')
  if(!last||!val('given'))return feedback('saved','Revisa tu nombre y apellido.',true)
  if(val('ai')==='Sí'&&!val('ainote'))return $('ainote').focus()
@@ -209,4 +215,5 @@ $('reset').onclick=()=>{if(confirm('¿Borrar los intentos de esta pestaña y emp
 render()
 
 ;try{media()}catch(e){}
+vid.addEventListener('play',()=>{if(!(st.level>0||D(1))&&!st.repaso){st.repaso=true;persist()}})
 </script></body></html>
