@@ -6,7 +6,7 @@
 
 .panel label{margin:4px 0}.panel input.code{font:18px monospace}.pair{display:grid;grid-template-columns:2.6fr 1fr;gap:12px}
 @media(max-width:670px){.pair{display:block}.panel{padding:12px}}.code{color:#214c94}.result{overflow-wrap:anywhere}
-</style><style>.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
+</style><style>.ctx{background:#eef7f4;border-left:4px solid #00796d;border-radius:10px;padding:10px 14px;margin:10px 0 14px}.ctx p{margin:4px 0 0}.mcq{border:0;padding:0;margin:0 0 12px}.mcq legend{font-weight:700;margin-bottom:6px}.mcq .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #cfd8dc;border-radius:10px;padding:9px 12px;margin:6px 0;font-weight:400;cursor:pointer}.mcq .opt input{width:auto;margin-top:4px}.mcq .opt:has(input:checked){border-color:#00796d;background:#f3fbf9}.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
 
 const STEPN=['Predice','Prueba en Colab','Decide'],STEPID=['one','two','three']
 function D(k){return !!(st.done&&st.done[k])}
@@ -33,7 +33,7 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 
 <h2>¿Qué guardarías para mañana?</h2>
 <p>Hoy juntaste dos listas de asistencia sin nombres repetidos. Mañana podría llegar alguien más. Tienes una captura del total.</p>
-<form id=first><label>¿Dónde guardarías la instrucción que usaste para sumar?<input id=guess maxlength=180 required></label>
+<form id=first><div class=ctx><b>Lo que necesitas saber</b><p>Una captura de pantalla guarda una imagen. Un cuaderno de Colab guarda tus notas, tus instrucciones y sus resultados, y lo puedes abrir mañana desde Google Drive.</p></div><fieldset class=mcq><legend>Para repetir la cuenta mañana, ¿qué te conviene conservar?</legend><label class=opt><input type=radio name=mcq value=0 required> <span>A. Solo la captura del total</span></label><label class=opt><input type=radio name=mcq value=1 required> <span>B. Solo el número total en una nota</span></label><label class=opt><input type=radio name=mcq value=2 required> <span>C. El cuaderno con la instrucción de la suma, guardado con un nombre reconocible</span></label><label class=opt><input type=radio name=mcq value=3 required> <span>D. Nada; Colab recuerda lo último que hiciste</span></label></fieldset><input type=hidden id=guess>
 <label>¿Qué información te faltaría si solo guardaras la captura? ¿Por qué?<textarea id=why required maxlength=540></textarea></label>
 <div class=actions><button id=lock>Guardar mi predicción</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form>
 <div id=firstNote class=result role=status></div></section>
@@ -204,4 +204,12 @@ refreshUI()
 
 ;try{media()}catch(e){}
 vid.addEventListener('play',()=>{if(!(st.level>0||D(1))&&!st.repaso){st.repaso=true;persist()}})
+
+const MCQ={"o": ["Solo la captura del total", "Solo el número total en una nota", "El cuaderno con la instrucción de la suma, guardado con un nombre reconocible", "Nada; Colab recuerda lo último que hiciste"], "a": 2, "f": ["La captura muestra el resultado, pero no cuántas personas había en cada grupo ni cómo se sumó.", "Un número aislado no te deja revisar de dónde salió ni repetirlo con un dato nuevo.", "Así es. Con la operación guardada puedes revisar cada sumando y repetir la cuenta si llega alguien más.", "Colab guarda el cuaderno solo si lo guardas en Drive, y conviene darle un nombre que reconozcas mañana."]};
+(()=>{const rs=[...document.querySelectorAll('input[name=mcq]')],fb=document.createElement('p');fb.className='result';fb.setAttribute('role','status');document.querySelector('fieldset.mcq').after(fb)
+ const show=i=>{fb.textContent=(i===MCQ.a?'✔ ':'✗ ')+MCQ.f[i];fb.classList.toggle('warn',i!==MCQ.a)}
+ if(typeof st.mcq==='number'){rs[st.mcq].checked=true;if(D(1))show(st.mcq)}
+ rs.forEach((r,i)=>r.addEventListener('change',()=>{const t='ABCD'[i]+'. '+MCQ.o[i];$('guess').value=t;st.fields.guess=t;st.mcq=i;persist()}))
+ $('first').addEventListener('submit',()=>setTimeout(()=>{if(D(1)&&typeof st.mcq==='number'){const i=st.mcq;st.fields.guess='ABCD'[i]+'. '+MCQ.o[i]+(i===MCQ.a?'  (respuesta esperada)':'  (no era la respuesta esperada) · '+MCQ.f[i]);persist();show(i)}},0))
+})();
 </script></body></html>

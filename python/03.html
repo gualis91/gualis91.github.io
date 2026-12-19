@@ -6,7 +6,7 @@
 
 .panel label{margin:4px 0}.panel input.code{font:18px monospace}.pair{display:grid;grid-template-columns:2.6fr 1fr;gap:12px}
 @media(max-width:670px){.pair{display:block}.panel{padding:12px}}.code{color:#214c94}.result{overflow-wrap:anywhere}
-</style><style>.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
+</style><style>.ctx{background:#eef7f4;border-left:4px solid #00796d;border-radius:10px;padding:10px 14px;margin:10px 0 14px}.ctx p{margin:4px 0 0}.mcq{border:0;padding:0;margin:0 0 12px}.mcq legend{font-weight:700;margin-bottom:6px}.mcq .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #cfd8dc;border-radius:10px;padding:9px 12px;margin:6px 0;font-weight:400;cursor:pointer}.mcq .opt input{width:auto;margin-top:4px}.mcq .opt:has(input:checked){border-color:#00796d;background:#f3fbf9}.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
 
 const STEPN=['Predice','Prueba en Colab','Decide'],STEPID=['one','two','three']
 function D(k){return !!(st.done&&st.done[k])}
@@ -32,7 +32,7 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 <section id=one><div class=row><span class=tag><i>1</i> Predice</span><small>45 s</small></div>
 
 <h2>¿Qué pasaría si cambias la nota?</h2><p>En una práctica alguien escribió que vio cinco minutos de video. El registro marca 300 segundos. Cambia el texto a «seis minutos» y deja intacta la operación.</p>
- <form id=first><label>¿Qué parte cambiará al ejecutar la misma cuenta?<input id=guess required maxlength=200></label>
+ <form id=first><div class=ctx><b>Lo que necesitas saber</b><p>Un cuaderno de Colab tiene dos tipos de celdas: las de <b>texto</b>, que son notas para personas, y las de <b>código</b>, que contienen las instrucciones que Python ejecuta.</p></div><fieldset class=mcq><legend>Si solo cambias la nota a «seis minutos», ¿qué pasa al ejecutar de nuevo?</legend><label class=opt><input type=radio name=mcq value=0 required> <span>A. La salida sigue siendo 5.0, porque la cuenta no cambió</span></label><label class=opt><input type=radio name=mcq value=1 required> <span>B. La salida cambia a 6.0</span></label><label class=opt><input type=radio name=mcq value=2 required> <span>C. Aparece un error, porque la nota y el código no coinciden</span></label><label class=opt><input type=radio name=mcq value=3 required> <span>D. La nota vuelve a decir «cinco minutos»</span></label></fieldset><input type=hidden id=guess>
  <label>¿Dónde mirarías para comprobar la duración? Explica tu idea.<textarea id=why required maxlength=480></textarea></label><div class=actions><button id=lock>Guardar mi predicción</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form>
 <div id=firstNote class=result role=status></div></section>
 <section id=movie><div class=row><span class=tag>Demostración</span><small>02:40</small></div>
@@ -207,4 +207,12 @@ refreshUI()
 
 ;try{media()}catch(e){}
 vid.addEventListener('play',()=>{if(!(st.level>0||D(1))&&!st.repaso){st.repaso=true;persist()}})
+
+const MCQ={"o": ["La salida sigue siendo 5.0, porque la cuenta no cambió", "La salida cambia a 6.0", "Aparece un error, porque la nota y el código no coinciden", "La nota vuelve a decir «cinco minutos»"], "a": 0, "f": ["Así es. La nota es texto para personas; la salida depende de la instrucción 300 / 60, que no cambió.", "La celda de texto no participa en la cuenta. Python solo ejecuta la celda de código: 300 / 60.", "Python no compara tus notas con el código; por eso conviene que tú revises que digan lo mismo.", "La celda de texto conserva lo que escribiste. Por eso la nota puede quedar desactualizada respecto de la salida."]};
+(()=>{const rs=[...document.querySelectorAll('input[name=mcq]')],fb=document.createElement('p');fb.className='result';fb.setAttribute('role','status');document.querySelector('fieldset.mcq').after(fb)
+ const show=i=>{fb.textContent=(i===MCQ.a?'✔ ':'✗ ')+MCQ.f[i];fb.classList.toggle('warn',i!==MCQ.a)}
+ if(typeof st.mcq==='number'){rs[st.mcq].checked=true;if(D(1))show(st.mcq)}
+ rs.forEach((r,i)=>r.addEventListener('change',()=>{const t='ABCD'[i]+'. '+MCQ.o[i];$('guess').value=t;st.fields.guess=t;st.mcq=i;persist()}))
+ $('first').addEventListener('submit',()=>setTimeout(()=>{if(D(1)&&typeof st.mcq==='number'){const i=st.mcq;st.fields.guess='ABCD'[i]+'. '+MCQ.o[i]+(i===MCQ.a?'  (respuesta esperada)':'  (no era la respuesta esperada) · '+MCQ.f[i]);persist();show(i)}},0))
+})();
 </script></body></html>

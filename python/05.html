@@ -8,7 +8,7 @@
 @media(max-width:670px){.pair{display:block}.panel{padding:12px}}.code{color:#214c94}.result{overflow-wrap:anywhere}
 
 .threads{display:flex;gap:9px;margin-bottom:14px}.threads div{flex:1;max-width:230px;text-align:center;background:#fff;border-radius:10px;padding:6px}.threads span{margin:5px 34% 5px 0;display:block;border-radius:10px 10px 10px 0;background:#24438d;color:white}.threads span:nth-child(odd){background:#00695f;margin:5px 0 5px 34%;border-radius:10px 10px 0 10px}textarea.code{font:17px/1.6 monospace;min-height:106px}.cell code{overflow-wrap:anywhere}label,select{max-width:100%;min-width:0}#feedback{white-space:pre-wrap}#opt{font-size:16px}#opt li{padding-left:5px}.src{overflow-wrap:anywhere}
-</style><style>.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
+</style><style>.ctx{background:#eef7f4;border-left:4px solid #00796d;border-radius:10px;padding:10px 14px;margin:10px 0 14px}.ctx p{margin:4px 0 0}.mcq{border:0;padding:0;margin:0 0 12px}.mcq legend{font-weight:700;margin-bottom:6px}.mcq .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #cfd8dc;border-radius:10px;padding:9px 12px;margin:6px 0;font-weight:400;cursor:pointer}.mcq .opt input{width:auto;margin-top:4px}.mcq .opt:has(input:checked){border-color:#00796d;background:#f3fbf9}.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
 
 const STEPN=['Predice','Prueba en Colab','Decide'],STEPID=['one','two','three']
 function D(k){return !!(st.done&&st.done[k])}
@@ -33,7 +33,7 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 <div class=row><p class=hint id=advance>0 de 3 actividades</p><span class=clock id=timer>00:00</span></div>
 <section id=one><div class=row><span class=tag><i>1</i> Predice</span><small>45 s</small></div>
 <h2>¿Basta con ver el resultado?</h2><div>Una colega recibe un archivo que ya muestra 12. Quiere comprobar si puede repetir el cálculo con ese archivo.</div>
- <form id=first><label>Mi predicción<input id=guess required maxlength=220></label>
+ <form id=first><div class=ctx><b>Lo que necesitas saber</b><p>Al abrir un cuaderno ves las salidas que quedaron guardadas la última vez que alguien lo ejecutó. Volver a ejecutar una celda vuelve a hacer la cuenta.</p></div><fieldset class=mcq><legend>¿Qué te daría más confianza antes de enviar el archivo?</legend><label class=opt><input type=radio name=mcq value=0 required> <span>A. Que el nombre del archivo diga «versión final»</span></label><label class=opt><input type=radio name=mcq value=1 required> <span>B. Que el archivo ya muestre 12 al abrirlo</span></label><label class=opt><input type=radio name=mcq value=2 required> <span>C. Abrir la copia descargada, volver a ejecutar la suma y obtener de nuevo 12</span></label><label class=opt><input type=radio name=mcq value=3 required> <span>D. Enviarlo y preguntar si a tu colega le aparece 12</span></label></fieldset><input type=hidden id=guess>
  <label>¿Qué harías para ponerlo a prueba antes de enviarlo?<textarea id=why required maxlength=480></textarea></label><div class=actions><button id=lock>Guardar mi predicción</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form><div id=firstNote class=result role=status></div></section>
 <section id=movie><div class=row><span class=tag>Demostración</span><small>02:29</small></div>
 
@@ -191,4 +191,12 @@ refreshUI()
 
 ;try{media()}catch(e){}
 vid.addEventListener('play',()=>{if(!(st.level>0||D(1))&&!st.repaso){st.repaso=true;persist()}})
+
+const MCQ={"o": ["Que el nombre del archivo diga «versión final»", "Que el archivo ya muestre 12 al abrirlo", "Abrir la copia descargada, volver a ejecutar la suma y obtener de nuevo 12", "Enviarlo y preguntar si a tu colega le aparece 12"], "a": 2, "f": ["El nombre ayuda a encontrar la versión, pero no comprueba que el cálculo se pueda repetir.", "Una salida guardada es una pista, no una prueba: muestra lo que pasó la última vez que alguien ejecutó la celda.", "Así es. Si puedes reabrir la copia y reproducir el 12, sabes que el archivo contiene lo necesario.", "Puedes comprobarlo tú antes de enviarlo, sin compartir datos ni cambiar permisos."]};
+(()=>{const rs=[...document.querySelectorAll('input[name=mcq]')],fb=document.createElement('p');fb.className='result';fb.setAttribute('role','status');document.querySelector('fieldset.mcq').after(fb)
+ const show=i=>{fb.textContent=(i===MCQ.a?'✔ ':'✗ ')+MCQ.f[i];fb.classList.toggle('warn',i!==MCQ.a)}
+ if(typeof st.mcq==='number'){rs[st.mcq].checked=true;if(D(1))show(st.mcq)}
+ rs.forEach((r,i)=>r.addEventListener('change',()=>{const t='ABCD'[i]+'. '+MCQ.o[i];$('guess').value=t;st.fields.guess=t;st.mcq=i;persist()}))
+ $('first').addEventListener('submit',()=>setTimeout(()=>{if(D(1)&&typeof st.mcq==='number'){const i=st.mcq;st.fields.guess='ABCD'[i]+'. '+MCQ.o[i]+(i===MCQ.a?'  (respuesta esperada)':'  (no era la respuesta esperada) · '+MCQ.f[i]);persist();show(i)}},0))
+})();
 </script></body></html>

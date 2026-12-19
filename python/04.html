@@ -6,7 +6,7 @@
 
 .panel label{margin:4px 0}.panel input.code{font:18px monospace}.pair{display:grid;grid-template-columns:2.6fr 1fr;gap:12px}
 @media(max-width:670px){.pair{display:block}.panel{padding:12px}}.code{color:#214c94}.result{overflow-wrap:anywhere}
-</style><style>.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
+</style><style>.ctx{background:#eef7f4;border-left:4px solid #00796d;border-radius:10px;padding:10px 14px;margin:10px 0 14px}.ctx p{margin:4px 0 0}.mcq{border:0;padding:0;margin:0 0 12px}.mcq legend{font-weight:700;margin-bottom:6px}.mcq .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #cfd8dc;border-radius:10px;padding:9px 12px;margin:6px 0;font-weight:400;cursor:pointer}.mcq .opt input{width:auto;margin-top:4px}.mcq .opt:has(input:checked){border-color:#00796d;background:#f3fbf9}.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
 
 const STEPN=['Predice','Prueba en Colab','Decide'],STEPID=['one','two','three']
 function D(k){return !!(st.done&&st.done[k])}
@@ -34,7 +34,7 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 
  <h2>¿Qué saldrá en cada renglón?</h2><p>Estas instrucciones usan los mismos números. Busca una diferencia antes de ejecutar.</p>
  <div class=cell><code>print("180 / 60")<br>print(180 / 60)</code></div>
- <form id=first><label>Mi predicción para las dos salidas, en orden<input id=guess required maxlength=200></label><label>¿Qué detalle de las instrucciones te hizo pensar eso?<textarea id=why required maxlength=480></textarea></label><div class=actions><button id=lock>Guardar mi predicción</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form>
+ <form id=first><div class=ctx><b>Lo que necesitas saber</b><p><code>print()</code> muestra lo que pongas entre paréntesis. Por ejemplo, <code>print("hola")</code> muestra <code>hola</code> y <code>print(2 + 3)</code> muestra <code>5</code>. Fíjate en qué lleva comillas.</p></div><fieldset class=mcq><legend>¿Qué mostrará cada renglón?</legend><label class=opt><input type=radio name=mcq value=0 required> <span>A. 180 / 60 y luego 3.0</span></label><label class=opt><input type=radio name=mcq value=1 required> <span>B. Un error en el primer renglón y 3.0 en el segundo</span></label><label class=opt><input type=radio name=mcq value=2 required> <span>C. 180 / 60 y 180 / 60</span></label><label class=opt><input type=radio name=mcq value=3 required> <span>D. 3.0 y 3.0</span></label></fieldset><input type=hidden id=guess><label>¿Qué detalle de las instrucciones te hizo pensar eso?<textarea id=why required maxlength=480></textarea></label><div class=actions><button id=lock>Guardar mi predicción</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form>
 <div id=firstNote class=result role=status></div></section>
 <section id=movie><div class=row><span class=tag>Demostración</span><small>02:38</small></div>
 
@@ -208,4 +208,12 @@ refreshUI()
 
 ;try{media()}catch(e){}
 vid.addEventListener('play',()=>{if(!(st.level>0||D(1))&&!st.repaso){st.repaso=true;persist()}})
+
+const MCQ={"o": ["180 / 60 y luego 3.0", "Un error en el primer renglón y 3.0 en el segundo", "180 / 60 y 180 / 60", "3.0 y 3.0"], "a": 0, "f": ["Así es. Con comillas, print muestra el texto tal cual; sin comillas, Python calcula y muestra 3.0.", "Escribir una operación entre comillas no es un error: Python la trata como texto y la muestra.", "El segundo renglón no tiene comillas, así que Python sí hace la división.", "Mira las comillas del primer renglón: lo que va entre comillas se muestra como texto."]};
+(()=>{const rs=[...document.querySelectorAll('input[name=mcq]')],fb=document.createElement('p');fb.className='result';fb.setAttribute('role','status');document.querySelector('fieldset.mcq').after(fb)
+ const show=i=>{fb.textContent=(i===MCQ.a?'✔ ':'✗ ')+MCQ.f[i];fb.classList.toggle('warn',i!==MCQ.a)}
+ if(typeof st.mcq==='number'){rs[st.mcq].checked=true;if(D(1))show(st.mcq)}
+ rs.forEach((r,i)=>r.addEventListener('change',()=>{const t='ABCD'[i]+'. '+MCQ.o[i];$('guess').value=t;st.fields.guess=t;st.mcq=i;persist()}))
+ $('first').addEventListener('submit',()=>setTimeout(()=>{if(D(1)&&typeof st.mcq==='number'){const i=st.mcq;st.fields.guess='ABCD'[i]+'. '+MCQ.o[i]+(i===MCQ.a?'  (respuesta esperada)':'  (no era la respuesta esperada) · '+MCQ.f[i]);persist();show(i)}},0))
+})();
 </script></body></html>

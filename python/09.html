@@ -8,7 +8,7 @@
 @media(max-width:670px){.pair{display:block}.panel{padding:12px}}.code{color:#214c94}.result{overflow-wrap:anywhere}
 
 .threads{display:flex;gap:9px;margin-bottom:14px}.threads div{flex:1;max-width:230px;text-align:center;background:#fff;border-radius:10px;padding:6px}.threads span{margin:5px 34% 5px 0;display:block;border-radius:10px 10px 10px 0;background:#24438d;color:white}.threads span:nth-child(odd){background:#00695f;margin:5px 0 5px 34%;border-radius:10px 10px 0 10px}textarea.code{font:17px/1.6 monospace;min-height:106px}.cell code{overflow-wrap:anywhere}label,select{max-width:100%;min-width:0}#feedback{white-space:pre-wrap}#opt{font-size:16px}#opt li{padding-left:5px}.src{overflow-wrap:anywhere}
-</style><style>.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
+</style><style>.ctx{background:#eef7f4;border-left:4px solid #00796d;border-radius:10px;padding:10px 14px;margin:10px 0 14px}.ctx p{margin:4px 0 0}.mcq{border:0;padding:0;margin:0 0 12px}.mcq legend{font-weight:700;margin-bottom:6px}.mcq .opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #cfd8dc;border-radius:10px;padding:9px 12px;margin:6px 0;font-weight:400;cursor:pointer}.mcq .opt input{width:auto;margin-top:4px}.mcq .opt:has(input:checked){border-color:#00796d;background:#f3fbf9}.ytbox{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#13273c}.ytbox iframe,.ytbox>div{position:absolute;inset:0;width:100%;height:100%;border:0}.sitenav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px/1.4 -apple-system,"Segoe UI",sans-serif;padding:12px 0 0}.sitenav a{color:#00695f;text-decoration:none}.sitenav a:hover{text-decoration:underline}@media print{.ytbox,.sitenav{display:none}}</style><script>
 
 const STEPN=['Predice','Prueba en Colab','Decide'],STEPID=['one','two','three']
 function D(k){return !!(st.done&&st.done[k])}
@@ -33,7 +33,7 @@ function ytShim(id){const L={},o={},fire=e=>(L[e]||[]).forEach(f=>f());let p=nul
 <div class=row><p class=hint id=advance>0 de 3 actividades</p><span class=clock id=timer>00:00</span></div>
 <section id=one><div class=row><span class=tag><i>1</i> Predice</span><small>45 s</small></div>
 <h2>¿Alcanzan veinte sillas?</h2><div>Un taller tiene 18 personas inscritas y dos invitadas. Después de calcular el total corriges la inscripción a 19. ¿Qué dos valores se mostrarán?<div class=cell><code>inscritos = 18<br>total = inscritos + 2<br>inscritos = 19<br>print(inscritos, total)</code></div></div>
- <form id=first><label>Mi predicción<input id=guess required maxlength=220></label>
+ <form id=first><div class=ctx><b>Lo que necesitas saber</b><p>Python lee las líneas de arriba abajo. Cada <code>=</code> guarda el resultado <b>en el momento en que se ejecuta esa línea</b>.</p></div><fieldset class=mcq><legend>¿Qué dos valores se mostrarán?</legend><label class=opt><input type=radio name=mcq value=0 required> <span>A. 20 y 21</span></label><label class=opt><input type=radio name=mcq value=1 required> <span>B. 19 y 20</span></label><label class=opt><input type=radio name=mcq value=2 required> <span>C. 18 y 20</span></label><label class=opt><input type=radio name=mcq value=3 required> <span>D. 19 y 21</span></label></fieldset><input type=hidden id=guess>
  <label>¿Cuándo se calculó el total? ¿Cuántas sillas reservarías?<textarea id=why required maxlength=480></textarea></label><div class=actions><button id=lock>Guardar mi predicción</button><p class=hint>Tu primer intento se conservará en el Word.</p></div></form><div id=firstNote class=result role=status></div></section>
 <section id=movie><div class=row><span class=tag>Demostración</span><small>02:31</small></div>
 
@@ -191,4 +191,12 @@ refreshUI()
 
 ;try{media()}catch(e){}
 vid.addEventListener('play',()=>{if(!(st.level>0||D(1))&&!st.repaso){st.repaso=true;persist()}})
+
+const MCQ={"o": ["20 y 21", "19 y 20", "18 y 20", "19 y 21"], "a": 1, "f": ["inscritos vale 19 después de la corrección y total se quedó en 20.", "Así es. Al corregir inscritos, total conserva el 20 que se calculó antes. Hay que volver a calcularlo.", "inscritos sí cambió a 19 en la tercera línea.", "El total no se recalcula solo: guardó 20 cuando inscritos valía 18."]};
+(()=>{const rs=[...document.querySelectorAll('input[name=mcq]')],fb=document.createElement('p');fb.className='result';fb.setAttribute('role','status');document.querySelector('fieldset.mcq').after(fb)
+ const show=i=>{fb.textContent=(i===MCQ.a?'✔ ':'✗ ')+MCQ.f[i];fb.classList.toggle('warn',i!==MCQ.a)}
+ if(typeof st.mcq==='number'){rs[st.mcq].checked=true;if(D(1))show(st.mcq)}
+ rs.forEach((r,i)=>r.addEventListener('change',()=>{const t='ABCD'[i]+'. '+MCQ.o[i];$('guess').value=t;st.fields.guess=t;st.mcq=i;persist()}))
+ $('first').addEventListener('submit',()=>setTimeout(()=>{if(D(1)&&typeof st.mcq==='number'){const i=st.mcq;st.fields.guess='ABCD'[i]+'. '+MCQ.o[i]+(i===MCQ.a?'  (respuesta esperada)':'  (no era la respuesta esperada) · '+MCQ.f[i]);persist();show(i)}},0))
+})();
 </script></body></html>
