@@ -29,14 +29,13 @@ function docx(lines){
 const quiz=[],fields=["Describe el proyecto o indica qué aspecto del caso vas a resolver.", "Define los dos análisis y la afirmación que requiere ambos.", "Elige dónde integrar y qué resultado colocarías junto al otro.", "Clasifica el diseño e indica qué modificación lo convertiría en dos estudios independientes.", "Defiende cómo investigarías la discrepancia. ¿Qué otra perspectiva incluirías?", "Escribe una objeción de un colega o anticipa una. ¿Qué ajustarías y qué queda fuera de tu propuesta?", "Declara si utilizaste IA. Si fue así, indica para qué y cómo revisaste su aportación."],title="Cómo reconocer un estudio mixto",ref="Wyman (2024), pp. 848, 855–859. DOI 10.1007/s10833-024-09519-8.",article="Wyman (2024), pp. 848, 855–859. DOI 10.1007/s10833-024-09519-8.",tag="Taller_U1",first=[],answer=[];
  quiz.forEach(([q,a,b,c,ok,ex],j)=>{for(let e of document.getElementsByName('q'+j))e.onchange=()=>{let i=e.value;answer[j]=i;first[j]??=i;$('fb'+j).textContent=(i===ok?'Correcto. ':'Revisa tu elección. ')+ex}});
  const now=new Date();$('day').value=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
- $('save').onclick=()=>{
- let lines=[['MÉTODOS MIXTOS     /     '+tag,1],[title,2],[$('who').value.trim()+'    ·    '+$('day').value]];
- const warn=(msg,el)=>{$('done').textContent=msg;el.focus();el.scrollIntoView({block:'center'})};
+ $('save').onclick=()=>{const warn=(msg,el)=>{$('done').textContent=msg;el.focus();el.scrollIntoView({block:'center'})};
+ for(let k of ['who','day'])if(!$(k).value.trim())return warn('Escribe tu nombre y la fecha para generar el Word.',$(k));
+ let miss=[],lines=[['MÉTODOS MIXTOS     /     '+tag,1],[title,2],[$('who').value.trim()+'    ·    '+$('day').value]];
  if($('route'))lines.push(['Vía de trabajo · '+$('route').value]);
- for(let j=0;j<quiz.length;j++){let [q,a,b,c,ok,ex]=quiz[j];if(answer[j]!==ok)return warn('Revisa la actividad '+(j+1)+'.',document.getElementsByName('q'+j)[0]);lines.push([q,1],['Primera elección · '+[a,b,c][first[j]]]);if(first[j]!==answer[j])lines.push(['Decisión revisada · '+[a,b,c][ok]]);lines.push([ex])}
- for(let j=0;j<fields.length;j++){if(!$('f'+j).value.trim())return warn('Completa tu reflexión antes de descargar.',$('f'+j));lines.push([fields[j],1],[$('f'+j).value.trim()])}
- if($('map')){if($('e0').value.toLowerCase()===$('e2').value.toLowerCase())return warn('Incluye un componente de cada enfoque.',$('e2'));lines.push(['Diagrama y enlace',1],[$('map').textContent])}
- for(let k of ['who','day'])if(!$(k).value.trim())return warn('Completa el nombre y la fecha.',$(k));
+ for(let j=0;j<quiz.length;j++){let [q,a,b,c,ok,ex]=quiz[j];lines.push([q,1]);if(answer[j]===undefined){miss.push('actividad '+(j+1));lines.push(['Sin responder'])}else{lines.push(['Primera elección · '+[a,b,c][first[j]]]);if(first[j]!==answer[j])lines.push(['Elección final · '+[a,b,c][answer[j]]]);lines.push([(answer[j]===ok?'Respuesta esperada. ':'No es la respuesta esperada. ')+ex])}}
+ for(let j=0;j<fields.length;j++){const v=$('f'+j).value.trim();if(!v)miss.push(fields.length>1?'pregunta '+(j+1)+' del taller':'reflexión');lines.push([fields[j],1],[v||'(sin respuesta)'])}
+ if($('map')){if($('e0').value.toLowerCase()===$('e2').value.toLowerCase())miss.push('diagrama con un componente de cada enfoque');lines.push(['Diagrama y enlace',1],[$('map').textContent])}
  lines.push(['Fuentes',1],[ref]);if(ref!==article)lines.push([article]);
- let a=document.createElement('a');a.href=URL.createObjectURL(docx(lines));a.download='Mixtos_'+tag+'_'+$('who').value.trim().replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚüÜñÑ]+/g,'_')+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6000);$('done').textContent='Se generó tu archivo de Word.'};
+ let a=document.createElement('a');a.href=URL.createObjectURL(docx(lines));a.download='Mixtos_'+tag+'_'+$('who').value.trim().replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚüÜñÑ]+/g,'_')+'.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6000);$('done').textContent=miss.length?'Se generó tu Word. Te faltó: '+miss.join(', ')+'. Puedes completarlo y volver a descargarlo.':'Se generó tu archivo de Word.'};
  </script></html>
